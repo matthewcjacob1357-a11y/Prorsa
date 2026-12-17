@@ -21,6 +21,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"PRORSA","applicationCategory":"BusinessApplication","description":"Software for pharma and biotech sponsors to approve and roll out clinical trial protocol amendments across every trial site.","url":"https://matthewcjacob1357-a11y.github.io/Prorsa/"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800;900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What stage is PRORSA at?", "acceptedAnswer": {"@type": "Answer", "text": "Early. We're validating the problem with clinical operations leads at mid-size biotechs, and the product shown here is a design prototype. Nothing on this site describes a customer or a result."}}, {"@type": "Question", "name": "How is this different from Veeva or Medidata?", "acceptedAnswer": {"@type": "Answer", "text": "Those platforms track amendment work as generic tasks inside a broader system. PRORSA is built only for amendments: it compares protocol versions, maps the knock-on effects and tracks every site to the new version, alongside the systems a sponsor already uses."}}, {"@type": "Question", "name": "Doesn't the FDA approve each amendment?", "acceptedAnswer": {"@type": "Answer", "text": "For a typical US trial, no. The sponsor files the amendment, and each site starts once its own ethics board approves. Most of the delay sits in internal review, paperwork and site rollout, which is the part software can speed up."}}, {"@type": "Question", "name": "Where do the time savings come from?", "acceptedAnswer": {"@type": "Answer", "text": "The ~260-day and ~215-day baselines come from published Tufts CSDD research. The savings for each step are our own estimates and haven't been tested with customers yet. Checking them is a core part of our interviews."}}, {"@type": "Question", "name": "How can I help?", "acceptedAnswer": {"@type": "Answer", "text": "If you run clinical operations, a 30-minute call about how you handle amendments today helps most. If you invest in clinical trial software, we'd like to hear from you too."}}]}</script>
 <style>
 :root{color-scheme:light;
 --bg:light-dark(#F8FAFC,#0f1622);--pa:light-dark(#E8EEF4,#1A2332);--ink:light-dark(#1A2332,#F8FAFC);--mu:light-dark(#5A6A7A,#9fb0c0);
@@ -263,6 +264,16 @@ nav a.on{text-decoration:underline;text-decoration-color:var(--rd);text-decorati
 .roles p{color:#d3e1f2}
 @media(max-width:800px){.roles{grid-template-columns:minmax(0,1fr)}.roles>div{border-right:0;border-bottom:3px solid #fff}.roles>div:last-child{border-bottom:0}}
 .top{font-weight:700}
+.f.ck{flex-direction:row}
+.faq{margin-top:28px;border:3px solid var(--ln);background:var(--pa)}
+.faq details{border-bottom:2px solid var(--ln)}
+.faq details:last-child{border-bottom:0}
+.faq summary{cursor:pointer;list-style:none;padding:18px 56px 18px 20px;font-weight:800;font-size:18px;position:relative;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:20px;top:12px;font-size:28px;font-weight:900;color:var(--pr);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details[open] summary{background:light-dark(#dbe5ef,#223047)}
+.faq p{padding:0 20px 18px;max-width:75ch}
 /* sources */
 ol.srcs{margin:20px 0 0;padding-left:22px;display:grid;gap:10px;max-width:90ch}
 ol.srcs a{color:var(--bl)}
@@ -470,6 +481,19 @@ footer b{color:var(--ink);font-size:20px;font-weight:900}
  </div>
 </section>
 
+<section class="band" id="faq">
+ <div class="w">
+  <h2>Questions we hear</h2>
+  <div class="faq">
+   <details><summary>What stage is PRORSA at?</summary><p>Early. We're validating the problem with clinical operations leads at mid-size biotechs, and the product shown here is a design prototype. Nothing on this site describes a customer or a result.</p></details>
+   <details><summary>How is this different from Veeva or Medidata?</summary><p>Those platforms track amendment work as generic tasks inside a broader system. PRORSA is built only for amendments: it compares protocol versions, maps the knock-on effects and tracks every site to the new version, alongside the systems a sponsor already uses.</p></details>
+   <details><summary>Doesn't the FDA approve each amendment?</summary><p>For a typical US trial, no. The sponsor files the amendment, and each site starts once its own ethics board approves. Most of the delay sits in internal review, paperwork and site rollout, which is the part software can speed up.</p></details>
+   <details><summary>Where do the time savings come from?</summary><p>The ~260-day and ~215-day baselines come from published Tufts CSDD research. The savings for each step are our own estimates and haven't been tested with customers yet. Checking them is a core part of our interviews.</p></details>
+   <details><summary>How can I help?</summary><p>If you run clinical operations, a 30-minute call about how you handle amendments today helps most. If you invest in clinical trial software, we'd like to hear from you too.</p></details>
+  </div>
+ </div>
+</section>
+
 <section class="band inv" id="interest">
  <div class="w fw">
   <div style="display:grid;gap:16px;align-content:start">
@@ -505,7 +529,7 @@ footer b{color:var(--ink);font-size:20px;font-weight:900}
 
 <footer>
  <div class="fr"><b>PRORSA</b><span>Protocol amendments, from draft to every site.</span></div>
- <div class="fr"><nav class="fl" aria-label="Footer"><a href="#problem">Problem</a><a href="#compare">Today vs PRORSA</a><a href="#product">Product</a><a href="#market">Market</a><a href="#sources">Sources</a><a href="#interest">Register interest</a></nav><a href="mailto:matthewcjacob@icloud.com">matthewcjacob@icloud.com</a></div>
+ <div class="fr"><nav class="fl" aria-label="Footer"><a href="#problem">Problem</a><a href="#compare">Today vs PRORSA</a><a href="#product">Product</a><a href="#market">Market</a><a href="#faq">FAQ</a><a href="#sources">Sources</a><a href="#interest">Register interest</a></nav><a href="mailto:matthewcjacob@icloud.com">matthewcjacob@icloud.com</a></div>
  <div class="fr"><span>© 2026 PRORSA. Statistics link to their sources; estimates are marked.</span><a class="top" href="#">Back to top ↑</a></div>
 </footer>
 
