@@ -397,7 +397,7 @@ footer b{color:var(--ink);font-size:20px;font-weight:900}
      <li><b>Automatic nudges</b>Reminders and paperwork sent to slow sites before they stall the study.</li>
     </ol></div>
   </div>
-  <a class="demo" href="https://claude.ai/artifact/ASgHZQ4gHdcQm66DqSWtZU" target="_blank" rel="noopener">
+  <a class="demo" id="demo" href="https://claude.ai/artifact/ASgHZQ4gHdcQm66DqSWtZU" target="_blank" rel="noopener">
    <div class="dt">
     <h3 style="font-size:clamp(22px,2.4vw,30px)">Try the clickable demo</h3>
     <p>Click through six screens of PRORSA and see how one amendment moves from draft to every site. The sponsor and study in the demo are fictional.</p>
@@ -549,5 +549,11 @@ if(!rm&&'IntersectionObserver' in window){
 }
 </script>
 
+<script>
+{
+const d=document.getElementById('demo');
+if(d&&location.protocol.startsWith('http'))fetch('demo/',{method:'HEAD'}).then(r=>{if(r.ok){d.href='demo/';d.removeAttribute('target');d.removeAttribute('rel')}}).catch(()=>{});
+}
+</script>
 </body>
 </html>
