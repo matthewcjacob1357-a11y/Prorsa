@@ -182,8 +182,8 @@ a{color:#1E4D8C}a:hover{color:#163A6A}
     </div>
     <div style="display: flex; gap: 8px; align-items: center"><span class="chip info">Day 12 of 42</span><span class="chip {{signTone}}">{{signedCount}} of 5 signed off</span></div>
   </div>
-  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; align-items: start">
-    <div class="card {{hl.sections}}" style="padding: 14px; display: flex; flex-direction: column; gap: 8px">
+  <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+    <div class="card {{hl.sections}}" style="flex: 1 1 200px; min-width: 0; padding: 14px; display: flex; flex-direction: column; gap: 8px">
       <div style="font-size: 12px; font-weight: 600; color: #5A6A7A; padding: 2px 4px">CHANGED SECTIONS</div>
       <sc-for list="{{sections}}" as="s" hint-placeholder-count="5">
         <button type="button" class="pick {{s.on}}" onClick="{{s.pick}}">
@@ -193,7 +193,7 @@ a{color:#1E4D8C}a:hover{color:#163A6A}
         </button>
       </sc-for>
     </div>
-    <div class="card span2 {{hl.draft}}" style="padding: 22px; grid-column: span 2; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+    <div class="card {{hl.draft}}" style="flex: 3 1 400px; padding: 22px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
       <div style="display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; align-items: center">
         <div><span class="mono" style="font-size: 12px; color: #5A6A7A">§ {{sec.num}} · M11 field: {{sec.field}}</span><h2 style="margin: 4px 0 0; font-size: 20px">{{sec.name}}</h2></div>
         <div style="display: flex; gap: 6px; font-size: 12px; align-items: center"><span class="del" style="padding: 2px 6px; border-radius: 4px">removed</span><span class="ins" style="padding: 2px 6px; border-radius: 4px">added</span></div>
@@ -215,7 +215,7 @@ a{color:#1E4D8C}a:hover{color:#163A6A}
         </div>
       </div>
     </div>
-    <div class="card {{hl.reviews}}" style="padding: 16px; display: flex; flex-direction: column; gap: 10px">
+    <div class="card {{hl.reviews}}" style="flex: 1 1 230px; min-width: 0; padding: 16px; display: flex; flex-direction: column; gap: 10px">
       <div style="font-size: 12px; font-weight: 600; color: #5A6A7A">SIGN-OFFS · ALL IN PARALLEL</div>
       <sc-for list="{{reviews}}" as="r" hint-placeholder-count="5">
         <div style="border: 1px solid #EDF1F6; border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 6px">
@@ -288,8 +288,8 @@ a{color:#1E4D8C}a:hover{color:#163A6A}
     <h1 style="margin: 4px 0 0; font-size: 26px; font-weight: 800">Updated documents</h1>
     <p style="margin: 4px 0 0; color: #5A6A7A; font-size: 14px">PRORSA redrafts every downstream document as the protocol changes. Owners review the redline instead of starting from a blank page.</p>
   </div>
-  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; align-items: start">
-    <div class="card" style="padding: 14px; display: flex; flex-direction: column; gap: 8px">
+  <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+    <div class="card" style="flex: 1 1 220px; min-width: 0; padding: 14px; display: flex; flex-direction: column; gap: 8px">
       <sc-for list="{{docs}}" as="d" hint-placeholder-count="7">
         <button type="button" class="pick {{d.on}}" onClick="{{d.pick}}">
           <span style="display: flex; justify-content: space-between; gap: 8px; align-items: center"><span style="font-weight: 600; font-size: 14px">{{d.name}}</span><span class="chip {{d.tone}}">{{d.state}}</span></span>
@@ -297,7 +297,7 @@ a{color:#1E4D8C}a:hover{color:#163A6A}
         </button>
       </sc-for>
     </div>
-    <div class="card span2 {{hl.doc}}" style="padding: 22px; grid-column: span 2; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+    <div class="card {{hl.doc}}" style="flex: 2.2 1 400px; padding: 22px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
       <div style="display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: center">
         <div><div class="mono" style="font-size: 12px; color: #5A6A7A">{{doc.ver}}</div><h2 style="margin: 4px 0 0; font-size: 20px">{{doc.name}}</h2></div>
         <div style="display: flex; gap: 8px; flex-wrap: wrap"><button type="button" class="btn ghost" onClick="{{dl}}">Download .docx</button><button type="button" class="btn" onClick="{{sendDoc}}">Send to {{doc.owner}}</button></div>
@@ -331,8 +331,12 @@ a{color:#1E4D8C}a:hover{color:#163A6A}
     <div class="card" style="padding: 14px 16px"><div style="font-size: 26px; font-weight: 800">61 / 96</div><div style="font-size: 13px; color: #5A6A7A">patients re-consented</div></div>
     <div class="card" style="padding: 14px 16px"><div style="font-size: 26px; font-weight: 800; color: #A12424">{{slowCount}}</div><div style="font-size: 13px; color: #5A6A7A">sites flagged slow</div></div>
   </div>
-  <div style="display: flex; gap: 4px; background: #E8EEF4; padding: 4px; border-radius: 10px; align-self: flex-start; flex-wrap: wrap" role="group" aria-label="Filter sites">
+  <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
+  <div style="display: flex; gap: 4px; background: #E8EEF4; padding: 4px; border-radius: 10px; flex-wrap: wrap" role="group" aria-label="Filter sites">
     <sc-for list="{{siteFilters}}" as="f" hint-placeholder-count="4"><button type="button" class="seg {{f.on}}" onClick="{{f.pick}}">{{f.label}}</button></sc-for>
+  </div>
+  <sc-if value="{{canChaseAll}}" hint-placeholder-val="{{ true }}"><button type="button" class="btn" onClick="{{chaseAll}}">Chase all {{slowLeft}} slow sites</button></sc-if>
+  <sc-if value="{{chasedAll}}" hint-placeholder-val="{{ false }}"><span class="chip ok">All slow sites chased today</span></sc-if>
   </div>
   <div class="card {{hl.sites}}" style="overflow-x: auto">
     <table class="t" style="min-width: 980px">
@@ -374,17 +378,17 @@ a{color:#1E4D8C}a:hover{color:#163A6A}
   </div>
   <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px">
     <div class="card" style="padding: 14px 16px"><div style="font-size: 26px; font-weight: 800; color: #136B5E">61</div><div style="font-size: 13px; color: #5A6A7A">re-consented</div></div>
-    <div class="card" style="padding: 14px 16px"><div style="font-size: 26px; font-weight: 800">4</div><div style="font-size: 13px; color: #5A6A7A">booked at their next visit</div></div>
+    <div class="card" style="padding: 14px 16px"><div style="font-size: 26px; font-weight: 800">{{ptBooked}}</div><div style="font-size: 13px; color: #5A6A7A">booked at their next visit</div></div>
     <div class="card" style="padding: 14px 16px"><div style="font-size: 26px; font-weight: 800; color: #8A4B00">29</div><div style="font-size: 13px; color: #5A6A7A">waiting for their site to go live</div></div>
-    <div class="card" style="padding: 14px 16px"><div style="font-size: 26px; font-weight: 800; color: #A12424">2</div><div style="font-size: 13px; color: #5A6A7A">visit passed without re-consent</div></div>
+    <div class="card" style="padding: 14px 16px"><div style="font-size: 26px; font-weight: 800; color: #A12424">{{ptMissed}}</div><div style="font-size: 13px; color: #5A6A7A">visit passed without re-consent</div></div>
   </div>
   <div style="display: flex; gap: 4px; background: #E8EEF4; padding: 4px; border-radius: 10px; align-self: flex-start; flex-wrap: wrap" role="group" aria-label="Filter patients">
     <sc-for list="{{ptFilters}}" as="f" hint-placeholder-count="3"><button type="button" class="seg {{f.on}}" onClick="{{f.pick}}">{{f.label}}</button></sc-for>
   </div>
   <div class="card {{hl.pts}}" style="overflow-x: auto">
-    <table class="t" style="min-width: 880px">
+    <table class="t" style="min-width: 960px">
       <thead><tr>
-        <th scope="col" style="width: 12%">Patient</th><th scope="col" style="width: 24%">Site</th><th scope="col" style="width: 12%">On form</th><th scope="col" style="width: 18%">Re-consent by</th><th scope="col" style="width: 18%">Status</th><th scope="col" style="width: 16%">Coordinator</th>
+        <th scope="col" style="width: 10%">Patient</th><th scope="col" style="width: 22%">Site</th><th scope="col" style="width: 8%">On form</th><th scope="col" style="width: 17%">Re-consent by</th><th scope="col" style="width: 16%">Status</th><th scope="col" style="width: 12%">Coordinator</th><th scope="col" style="width: 15%">Action</th>
       </tr></thead>
       <tbody>
         <sc-for list="{{pts}}" as="p" hint-placeholder-count="8">
@@ -395,6 +399,7 @@ a{color:#1E4D8C}a:hover{color:#163A6A}
             <td><div style="font-size: 13px; font-weight: 600">{{p.visit}}</div><div style="font-size: 12px; color: #5A6A7A">{{p.date}}</div></td>
             <td><span class="chip {{p.tone}}">{{p.state}}</span></td>
             <td style="font-size: 13px; color: #5A6A7A">{{p.crc}}</td>
+            <td><sc-if value="{{p.canBook}}" hint-placeholder-val="{{ false }}"><button type="button" class="btn ghost" onClick="{{p.book}}" style="padding: 8px 10px">Book re-consent</button></sc-if></td>
           </tr>
         </sc-for>
       </tbody>
@@ -698,7 +703,8 @@ class Component extends DCLogic {
       ['111-002', 'Wisła Medical Center', '111', 'Live', 'v4.0', 'Visit 7 · Week 12', 'Signed 10 Dec', 'Re-consented', 'ok', 'P. Nowak'],
       ['114-016', 'Saltmarsh Digestive Institute', '114', 'Live', 'v4.0', 'Visit 6 · Week 8', 'Signed 15 Dec', 'Re-consented', 'ok', 'D. Greene'] ];
     const rank = { bad: 0, info: 1, warn: 2, ok: 3 };
-    const pts = ptRaw.map(([id, site, sid, siteState, form, visit, date, state, tone, crc]) => ({ id, site, sid, siteState, form, visit, date, state, tone, crc }))
+    const booked = st.booked || {};
+    const pts = ptRaw.map(([id, site, sid, siteState, form, visit, date, state, tone, crc]) => (booked[id] ? { id, site, sid, siteState, form, visit, date: 'Booked Fri 18 Dec · deviation filed', state: 'Booked', tone: 'info', crc, canBook: false } : { id, site, sid, siteState, form, visit, date, state, tone, crc, canBook: tone === 'bad', book: () => { this.setState({ booked: { ...(this.state.booked || {}), [id]: true } }); this.flash('Re-consent booked for ' + id + ' and protocol deviation filed'); } }))
       .filter((p) => st.ptF === 'all' || (st.ptF === 'open' && p.tone !== 'ok') || (st.ptF === 'done' && p.tone === 'ok'))
       .sort((a, b) => rank[a.tone] - rank[b.tone]);
 
@@ -725,6 +731,10 @@ class Component extends DCLogic {
       siteFilters: fl([['all', 'All 18 sites'], ['slow', 'Flagged slow'], ['old', 'Still on v3.0'], ['live', 'Live on v4.0']], 'siteF'),
       ptFilters: fl([['open', 'Still to do'], ['done', 'Re-consented'], ['all', 'All']], 'ptF'),
       pts,
+      ptBooked: 4 + Object.keys(booked).length, ptMissed: 2 - Object.keys(booked).length,
+      slowLeft: allSites.filter((x) => x.kind === 'slow' && !st.nudged[x.id]).length,
+      canChaseAll: allSites.some((x) => x.kind === 'slow' && !st.nudged[x.id]), chasedAll: !allSites.some((x) => x.kind === 'slow' && !st.nudged[x.id]),
+      chaseAll: () => { const n = { ...this.state.nudged }; const k = allSites.filter((x) => x.kind === 'slow' && !n[x.id]); k.forEach((x) => { n[x.id] = true; }); this.setState({ nudged: n }); this.flash(k.length + ' reminders sent, each with the missing item attached'); },
       ...this.extras(st, allSites, sections, docs, go)
     };
   }
