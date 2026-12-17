@@ -6,6 +6,11 @@
 <title>PRORSA product demo · protocol amendment workspace</title>
 <meta name="description" content="Interactive demo of PRORSA: one workspace for clinical operations teams to review protocol amendments, map their impact, draft updated documents and roll them out to every trial site.">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="PRORSA product demo">
+<meta property="og:description" content="Click through how clinical operations teams review a protocol amendment, see its impact and roll it out to every trial site.">
+<meta property="og:image" content="https://matthewcjacob1357-a11y.github.io/Prorsa/og.png">
+<meta property="og:url" content="https://matthewcjacob1357-a11y.github.io/Prorsa/demo/">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>body{margin:0;background:#F8FAFC}</style>
 </head>
@@ -809,6 +814,11 @@ class Component extends DCLogic {
   var src = document.getElementById('tpl').textContent;
   var inst = mountDC(src, Component, document.getElementById('app'), { start: q.get('screen') || undefined });
   if (q.has('tour') && inst.__vals && inst.__vals.startTour) inst.__vals.startTour();
+  document.addEventListener('keydown', function (e) {
+    var v = inst.__vals || {}; if (e.target && e.target.tagName === 'INPUT' && e.key !== 'Escape') return;
+    if (e.key === 'Escape') { if (v.siteOpen) v.closeSite(); else if (v.tourOn) v.endTour(); else if (v.bellOpen) v.toggleBell(); else if (v.searchOpen) inst.setState({ q: '' }); }
+    else if (v.tourOn && e.key === 'ArrowRight') v.tourNext(); else if (v.tourOn && e.key === 'ArrowLeft') v.tourBack();
+  });
 })();
 </script>
 </body>
