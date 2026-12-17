@@ -109,13 +109,13 @@ a{color:#1E4D8C}a:hover{color:#163A6A}
   </div>
   <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
     <div class="card {{hl.a4}}" style="padding: 20px; display: flex; flex-direction: column; gap: 14px">
-      <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><div style="font-weight: 700; font-size: 17px">Amendment 4 · protocol v5.0</div><span class="chip info">Internal review</span></div>
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><div style="font-weight: 700; font-size: 17px">Amendment 4 · protocol v5.0</div><span class="chip {{a4Tone}}">{{a4Chip}}</span></div>
       <div style="font-size: 14px; color: #5A6A7A">Adds a Week 6 endoscopy, allows prior JAK inhibitor use, adds a 25 mg dose step and a quality-of-life endpoint.</div>
       <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px" aria-label="Lifecycle">
         <sc-for list="{{a4Steps}}" as="p" hint-placeholder-count="5"><div><div style="height: 4px; border-radius: 4px; background: {{p.bar}}"></div><div style="font-size: 11px; margin-top: 5px; color: {{p.fg}}; font-weight: {{p.w}}">{{p.label}}</div></div></sc-for>
       </div>
       <div style="display: flex; gap: 24px; flex-wrap: wrap">
-        <div><div style="font-size: 30px; font-weight: 800; color: #1E4D8C">Day 12</div><div style="font-size: 12px; color: #5A6A7A">of a 42-day target to approval</div></div>
+        <div><div style="font-size: 30px; font-weight: 800; color: #1E4D8C">Day 12</div><div style="font-size: 12px; color: #5A6A7A">{{a4DayLabel}}</div></div>
         <div><div style="font-size: 30px; font-weight: 800">{{signedCount}} / 5</div><div style="font-size: 12px; color: #5A6A7A">functions signed off</div></div>
         <div><div style="font-size: 30px; font-weight: 800">27</div><div style="font-size: 12px; color: #5A6A7A">downstream items found</div></div>
       </div>
@@ -223,7 +223,8 @@ a{color:#1E4D8C}a:hover{color:#163A6A}
           <div style="font-size: 13px; color: #5A6A7A">{{r.who}} · {{r.due}}</div>
         </div>
       </sc-for>
-      <sc-if value="{{signed}}" hint-placeholder-val="{{ false }}"><button type="button" class="btn done">Clinical Ops signed off</button></sc-if>
+      <sc-if value="{{signedOnly}}" hint-placeholder-val="{{ false }}"><button type="button" class="btn done">Clinical Ops signed off</button><button type="button" class="btn ghost" onClick="{{approveAll}}" style="margin-top: 8px; width: 100%">Fast-forward: Safety and Regulatory sign</button></sc-if>
+      <sc-if value="{{approved}}" hint-placeholder-val="{{ false }}"><div class="pop" style="background: #DDF3EF; color: #0F5A4F; border-radius: 10px; padding: 12px; font-size: 13px; line-height: 1.5"><strong style="display: block; font-size: 14px">Approved on day 12</strong>v5.0 is locked. Final documents generated and 18 ethics board packets sent to sites.</div></sc-if>
       <sc-if value="{{notSigned}}" hint-placeholder-val="{{ true }}"><button type="button" class="btn" onClick="{{sign}}">Sign off for Clinical Ops</button></sc-if>
       <div style="font-size: 12px; color: #5A6A7A; line-height: 1.5">Once all five sign, PRORSA locks v5.0, generates final documents and builds each site's ethics board packet.</div>
     </div>
@@ -561,7 +562,7 @@ a{color:#1E4D8C}a:hover{color:#163A6A}
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { screen: props.start || 'overview', sec: 0, chg: 0, doc: 0, siteF: 'all', ptF: 'open', signed: false, nudged: {}, tour: -1, toast: '', draft: '', extra: {}, site: null, q: '', bell: false };
+    this.state = { approved: false, screen: props.start || 'overview', sec: 0, chg: 0, doc: 0, siteF: 'all', ptF: 'open', signed: false, nudged: {}, tour: -1, toast: '', draft: '', extra: {}, site: null, q: '', bell: false };
   }
   flash(msg) {
     this.setState({ toast: msg });
@@ -601,12 +602,12 @@ class Component extends DCLogic {
         segs: [S('Medical monitor: '), D('Dr. L. Brandt'), I('Dr. Priya Raman'), S('. Planned enrollment: 180 participants across '), D('16'), I('18'), S(' sites.')],
         why: 'Administrative update. No site retraining needed.', thread: [] } ];
     const sec = { ...sections[st.sec], thread: sections[st.sec].thread.concat(st.extra[st.sec] || []) };
-    const signedCount = st.signed ? 3 : 2;
+    const signedCount = st.approved ? 5 : st.signed ? 3 : 2;
     const reviews = [
       { fn: 'Medical', who: 'Dr. Priya Raman', due: 'signed 14 Dec', state: 'Signed', tone: 'ok' },
       { fn: 'Biostatistics', who: 'Tomás Lindqvist', due: 'signed 15 Dec', state: 'Signed', tone: 'ok' },
-      { fn: 'Safety', who: 'Dr. Amara Okafor', due: 'due 18 Dec', state: '2 open comments', tone: 'warn' },
-      { fn: 'Regulatory', who: 'Jun Watanabe', due: 'due 19 Dec', state: 'Reviewing', tone: 'info' },
+      st.approved ? { fn: 'Safety', who: 'Dr. Amara Okafor', due: 'signed just now', state: 'Signed', tone: 'ok' } : { fn: 'Safety', who: 'Dr. Amara Okafor', due: 'due 18 Dec', state: '2 open comments', tone: 'warn' },
+      st.approved ? { fn: 'Regulatory', who: 'Jun Watanabe', due: 'signed just now', state: 'Signed', tone: 'ok' } : { fn: 'Regulatory', who: 'Jun Watanabe', due: 'due 19 Dec', state: 'Reviewing', tone: 'info' },
       { fn: 'Clinical Ops', who: 'Morgan Ellis (you)', due: st.signed ? 'signed just now' : 'due 19 Dec', state: st.signed ? 'Signed' : 'Your turn', tone: st.signed ? 'ok' : 'info' } ];
 
     const H = 'd-h', L = 'd-l', N = 'd-n';
@@ -639,7 +640,7 @@ class Component extends DCLogic {
         paras: [ { h: '3.4 Dose step-down', segs: [I('When the drug assignment system returns a 25 mg kit, dispense one bottle (28 tablets). Return unused 50 mg bottles to the depot at the next shipment.')] } ] },
       { name: 'Site budget amendment', ver: 'Budget template · per site', state: 'Ready', tone: 'ok', meta: '+$2,410 per patient · 18 sites', edits: '3 new line items', links: 'C1, C4', owner: 'Site contracts',
         paras: [ { h: 'New per-patient items', segs: [I('Week 6 endoscopy with biopsy: $1,850 · IBDQ administration, 3 visits: $560 · Total added per patient: $2,410')] } ] },
-      { name: 'Ethics board packets', ver: '18 site packets · held until sign-off', state: 'Queued', tone: 'mute', meta: 'Cover letter, summary of changes, ICF redline', edits: '18 packets', links: 'all changes', owner: 'Regulatory',
+      { name: 'Ethics board packets', ver: st.approved ? '18 site packets · sent 17 Dec' : '18 site packets · held until sign-off', state: st.approved ? 'Sent' : 'Queued', tone: st.approved ? 'ok' : 'mute', meta: 'Cover letter, summary of changes, ICF redline', edits: '18 packets', links: 'all changes', owner: 'Regulatory',
         paras: [ { h: 'Summary of changes (cover letter excerpt)', segs: [I('Protocol HLV-204 Amendment 4 (v5.0) adds one endoscopy at Week 6, broadens eligibility to patients with prior JAK inhibitor use stopped for reasons other than safety, introduces an optional 25 mg dose step-down, and adds a quality-of-life questionnaire. Participants currently on treatment will be asked to re-consent at their next visit.')] } ] },
       { name: 'Site training deck', ver: 'Training · 12 slides + 5-question quiz', state: 'Draft', tone: 'mute', meta: '~25 min · tracked per staff member', edits: '12 slides', links: 'C1, C2, C3', owner: 'Clinical Ops',
         paras: [ { h: 'Slide 4 · What changes at Week 6', segs: [I('Book the endoscopy suite when Visit 5a is scheduled. Upload the video to the central reader within 48 hours.')] } ] } ];
@@ -712,7 +713,10 @@ class Component extends DCLogic {
       navA4: nav([['ws', 'Review workspace'], ['impact', 'Impact map'], ['docs', 'Updated documents']]),
       navA3: nav([['sites', 'Site rollout board'], ['pts', 'Re-consent list']]),
       goWs: go('ws'), goImpact: go('impact'), goSites: go('sites'), goPts: go('pts'),
-      attention, signedCount, signTone: st.signed ? 'ok' : 'info', signed: st.signed, notSigned: !st.signed,
+      attention, signedCount, signTone: st.signed ? 'ok' : 'info', signed: st.signed, signedOnly: st.signed && !st.approved, approved: st.approved,
+      approveAll: () => { this.setState({ approved: true }); this.flash('All 5 functions signed. v5.0 locked and 18 ethics board packets sent.'); },
+      a4Chip: st.approved ? 'Approved today' : 'Internal review', a4Tone: st.approved ? 'ok' : 'info',
+      a4DayLabel: st.approved ? 'approved on day 12 (industry: ~260)' : 'of a 42-day target to approval', notSigned: !st.signed,
       sign: () => { this.setState({ signed: true }); this.flash('Signed off for Clinical Ops. 3 of 5 functions done.'); },
       sections: sections.map((s, i) => ({ ...s, cLabel: (s.comments + (st.extra[i] || []).length) + ((s.comments + (st.extra[i] || []).length) === 1 ? ' comment' : ' comments'), on: st.sec === i ? 'on' : '', pick: () => this.setState({ sec: i }) })),
       sec, reviews, changes: chgRows, chg, docs: docRows, doc: docs[st.doc],
@@ -782,19 +786,19 @@ class Component extends DCLogic {
       if (st.nudged[s0.id]) log = [{ when: 'Just now', text: 'Reminder sent by Morgan Ellis' }].concat(log);
       site = { ...s0, pi: (people[s0.id] || ['', ''])[0], crc: (people[s0.id] || ['', ''])[1], steps: steps2, log, verTone: s0.ver === 'v4.0' ? 'ok' : 'warn' };
     }
-    const activity = [
+    const activity = (st.approved ? [{ text: 'Amendment 4 approved. 18 ethics board packets sent to sites', when: 'Just now', who: 'PRORSA', dot: '#2BB5A0' }] : []).concat([
       { text: 'Reminder 3 sent to Clínica Meseta Norte: ethics packet still not filed', when: '12 min ago', who: 'PRORSA', dot: '#C2410C' },
       { text: 'Oder River Clinic: 2 more staff finished v4.0 training', when: '40 min ago', who: 'Training', dot: '#2BB5A0' },
       { text: 'Dr. Priya Raman accepted the drafted consent §4 for Amendment 4', when: '1 h ago', who: 'Medical', dot: '#4A90E2' },
       { text: 'Elbtal Gastro Research: ethics board confirmed the 22 Dec meeting', when: '3 h ago', who: 'Site', dot: '#4A90E2' },
       { text: 'Patient 114-016 re-consented on form v4.0', when: '2 days ago', who: 'Saltmarsh Digestive', dot: '#2BB5A0' },
-      { text: 'Tomás Lindqvist signed off Amendment 4 for Biostatistics', when: '2 days ago', who: 'Biostatistics', dot: '#2BB5A0' } ];
+      { text: 'Tomás Lindqvist signed off Amendment 4 for Biostatistics', when: '2 days ago', who: 'Biostatistics', dot: '#2BB5A0' } ]);
     return {
       tourOn: !!cur, stepTotal: steps.length,
       step: cur ? { n: st.tour + 1, title: cur.title, body: cur.body, hasStat: !!cur.stat, stat: cur.stat || '', statLabel: cur.statLabel || '', next: st.tour === steps.length - 1 ? 'Finish' : 'Next' } : { n: 0, title: '', body: '', hasStat: false, stat: '', statLabel: '', next: '' },
       stepDots: steps.map((x, i) => ({ c: i <= st.tour ? '#2BB5A0' : '#3A4A63' })),
       startTour: () => goStep(0), tourNext: () => goStep(st.tour + 1), tourBack: () => goStep(Math.max(0, st.tour - 1)), endTour: () => this.setState({ tour: -1 }),
-      hl, a4Steps: life(1, L), a3Steps: life(4, L), activity,
+      hl, a4Steps: life(st.approved ? 3 : 1, L), a3Steps: life(4, L), activity,
       goOverview: go('overview'),
       siteOpen: !!site, site: site || { id: '', name: '', city: '', pi: '', crc: '', steps: [], log: [], ver: '', rc: '', verTone: 'mute', canNudge: false, cta: '' }, closeSite: () => this.setState({ site: null }),
       toastOn: !!st.toast, toast: st.toast,
