@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PRORSA demo</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&amp;family=IBM+Plex+Mono:wght@400;600&amp;display=swap">
+<style>
+body{margin:0;background:#F8FAFC}
+a{color:#1E4D8C}a:hover{color:#163A6A}
+.nav{display:block;width:100%;text-align:left;border:0;background:transparent;color:#C9D6E6;font:500 14px/1.2 Archivo,sans-serif;padding:11px 12px;border-radius:8px;cursor:pointer;min-height:40px}
+.nav:hover{background:#163E73;color:#fff}.nav.on{background:#fff;color:#1E4D8C;font-weight:700}
+.card{background:#fff;border:1px solid #DCE4EE;border-radius:12px}
+.chip{display:inline-block;font:600 12px/1 Archivo,sans-serif;padding:5px 9px;border-radius:999px;white-space:nowrap}
+.ok{background:#DDF3EF;color:#136B5E}.info{background:#E3EDFA;color:#1E4D8C}.warn{background:#FDF0DC;color:#8A4B00}.bad{background:#FCE4E4;color:#A12424}.mute{background:#E8EEF4;color:#4A5868}
+.btn{font:600 13px/1 Archivo,sans-serif;border-radius:8px;padding:10px 14px;cursor:pointer;border:1px solid #1E4D8C;background:#1E4D8C;color:#fff;min-height:38px}
+.btn.ghost{background:#fff;color:#1E4D8C}.btn.done{background:#DDF3EF;border-color:#DDF3EF;color:#136B5E;cursor:default}
+.pick{display:block;width:100%;text-align:left;font:inherit;color:inherit;border:1px solid #DCE4EE;background:#fff;border-radius:10px;padding:12px 14px;cursor:pointer}
+.pick:hover{border-color:#4A90E2}.pick.on{border-color:#1E4D8C;box-shadow:0 0 0 2px #1E4D8C inset;background:#F3F7FC}
+.del{background:#FCE4E4;color:#A12424;text-decoration:line-through}.ins{background:#DDF3EF;color:#0F5A4F;text-decoration:underline}.same{}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:13px}
+.t th{text-align:left;font:600 12px/1.2 Archivo,sans-serif;color:#5A6A7A;padding:10px 12px;border-bottom:1px solid #DCE4EE;background:#F3F6FA}
+.t td{padding:11px 12px;border-bottom:1px solid #EDF1F6;vertical-align:middle}.t tbody tr:last-child td{border-bottom:0}
+.t tbody th{background:#fff}.t tr.on > *{background:#F3F7FC}.t tr.slow > :first-child{box-shadow:4px 0 0 #C2410C inset}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%}.d-h{background:#1E4D8C}.d-l{background:#fff;border:2px solid #4A90E2;width:10px;height:10px}.d-n{background:#E8EEF4;width:8px;height:8px}
+.mono{font-family:"IBM Plex Mono",monospace}
+.seg{border:0;background:transparent;font:600 13px/1 Archivo,sans-serif;color:#5A6A7A;padding:9px 12px;border-radius:7px;cursor:pointer}.seg.on{background:#fff;color:#1E4D8C;box-shadow:0 1px 2px rgba(26,35,50,.12)}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(43,181,160,.35),0 12px 32px rgba(43,181,160,.2)}}
+.screen{animation:rise .4s ease-out both}.grow{transform-origin:left;animation:grow 1s cubic-bezier(.2,.7,.2,1) both}.pop{animation:rise .3s ease-out both}
+.spot{position:relative;z-index:2;box-shadow:0 0 0 3px #2BB5A0,0 12px 32px rgba(43,181,160,.2)!important;animation:pulse 1.8s ease-in-out 3}
+.rowbtn{border:0;background:none;padding:0;text-align:left;cursor:pointer;font:inherit;color:inherit}.rowbtn:hover .nm{color:#1E4D8C;text-decoration:underline}
+@media (max-width: 760px){.side{padding:12px!important;gap:10px!important}.navlist{flex-direction:row!important;overflow-x:auto;gap:4px!important}.navlist .grp,.side .who,.side .study{display:none!important}.nav{white-space:nowrap;width:auto}.span2{grid-column:auto!important}}
+@media (prefers-reduced-motion: reduce){.screen,.grow,.pop,.spot{animation:none!important}}
+</style>
+</helmet>
+<div style="font-family: Archivo, system-ui, sans-serif; color: #1A2332; background: #F8FAFC; min-height: 100vh; display: flex; flex-wrap: wrap; align-items: stretch">
+
+<aside class="side" style="flex: 1 1 232px; max-width: 100%; background: #1E4D8C; color: #fff; padding: 20px 14px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
+  <div style="display: flex; align-items: center; gap: 10px; padding: 4px 8px">
+    <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="7" fill="#2BB5A0"></rect><path d="M8 19V9h6.5a3.5 3.5 0 0 1 0 7H8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M15 16l4 3" stroke="#fff" stroke-width="2.4" stroke-linecap="round"></path></svg>
+    <div style="font-weight: 800; font-size: 19px; letter-spacing: 0.06em">PRORSA</div>
+  </div>
+  <div class="study" style="background: #163E73; border-radius: 10px; padding: 12px">
+    <div style="font-size: 11px; color: #B8C8DD; font-weight: 600; letter-spacing: 0.08em">STUDY</div>
+    <div style="font-weight: 700; font-size: 14px; margin-top: 4px">HLV-204 · Phase 2b</div>
+    <div style="font-size: 12px; color: #C9D6E6; margin-top: 2px">Ulcerative colitis · 18 sites · 5 countries</div>
+  </div>
+  <nav class="navlist" aria-label="Main" style="display: flex; flex-direction: column; gap: 2px">
+    <sc-for list="{{navTop}}" as="n" hint-placeholder-count="1"><button type="button" class="nav {{n.on}}" onClick="{{n.go}}">{{n.label}}</button></sc-for>
+    <div class="grp" style="font-size: 11px; color: #B8C8DD; font-weight: 600; letter-spacing: 0.08em; padding: 16px 12px 6px">AMENDMENT 4 · IN REVIEW</div>
+    <sc-for list="{{navA4}}" as="n" hint-placeholder-count="3"><button type="button" class="nav {{n.on}}" onClick="{{n.go}}">{{n.label}}</button></sc-for>
+    <div class="grp" style="font-size: 11px; color: #B8C8DD; font-weight: 600; letter-spacing: 0.08em; padding: 16px 12px 6px">AMENDMENT 3 · ROLLING OUT</div>
+    <sc-for list="{{navA3}}" as="n" hint-placeholder-count="2"><button type="button" class="nav {{n.on}}" onClick="{{n.go}}">{{n.label}}</button></sc-for>
+  </nav>
+  <div class="who" style="margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 8px">
+    <div style="width: 34px; height: 34px; border-radius: 50%; background: #4A90E2; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px">ME</div>
+    <div><div style="font-size: 13px; font-weight: 600">Morgan Ellis</div><div style="font-size: 12px; color: #C9D6E6">Study manager, Clinical Ops</div></div>
+  </div>
+  <div class="who" style="font-size: 11px; color: #B8C8DD; padding: 0 8px; line-height: 1.5">Product demo. Sponsor, study, sites and patients are fictional.</div>
+</aside>
+
+<main style="flex: 999 1 560px; min-width: 0; padding: 24px 32px 48px; box-sizing: border-box">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px">
+  <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap">
+    <div style="flex: 0 1 380px; position: relative; min-width: 200px">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="position: absolute; left: 12px; top: 12px"><circle cx="7" cy="7" r="5" fill="none" stroke="#5A6A7A" stroke-width="1.6"></circle><path d="M11 11l3.5 3.5" stroke="#5A6A7A" stroke-width="1.6" stroke-linecap="round"></path></svg>
+      <label for="search" style="position: absolute; left: -9999px">Search</label>
+      <input id="search" autocomplete="off" value="{{q}}" onChange="{{onQ}}" placeholder="Search sites, patients, documents" style="width: 100%; box-sizing: border-box; font: 14px Archivo, sans-serif; padding: 10px 12px 10px 36px; border: 1px solid #DCE4EE; border-radius: 10px; background: #fff; min-height: 40px">
+      <sc-if value="{{searchOpen}}" hint-placeholder-val="{{ false }}">
+      <div class="pop" style="position: absolute; top: 46px; left: 0; right: 0; min-width: 300px; background: #fff; border: 1px solid #DCE4EE; border-radius: 12px; box-shadow: 0 14px 40px rgba(26,35,50,.16); z-index: 30; padding: 6px; max-height: 380px; overflow-y: auto">
+        <sc-for list="{{results}}" as="r" hint-placeholder-count="4"><button type="button" onClick="{{r.go}}" style="display: flex; width: 100%; gap: 10px; align-items: center; text-align: left; border: 0; background: #fff; border-radius: 8px; padding: 9px 10px; cursor: pointer; font: inherit; color: inherit"><span class="chip {{r.tone}}" style="min-width: 62px; text-align: center">{{r.kind}}</span><span style="min-width: 0"><span style="display: block; font-size: 14px; font-weight: 600">{{r.title}}</span><span style="display: block; font-size: 12px; color: #5A6A7A">{{r.sub}}</span></span></button></sc-for>
+        <sc-if value="{{noResults}}" hint-placeholder-val="{{ false }}"><div style="padding: 12px; font-size: 13px; color: #5A6A7A">No matches. Try a site, a city, a patient number such as 104-007, or "consent".</div></sc-if>
+      </div>
+      </sc-if>
+    </div>
+    <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
+      <span class="chip mute">Thu 17 Dec 2026</span>
+      <div style="position: relative"><button type="button" aria-label="Notifications, 4 new" onClick="{{toggleBell}}" style="position: relative; width: 40px; height: 40px; border-radius: 10px; border: 1px solid #DCE4EE; background: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4.5 13V8a4.5 4.5 0 0 1 9 0v5l1.5 1.5h-12z M7.5 16h3" fill="none" stroke="#1A2332" stroke-width="1.5" stroke-linejoin="round"></path></svg><span style="position: absolute; top: -5px; right: -5px; background: #C2410C; color: #fff; font: 700 11px/18px Archivo, sans-serif; min-width: 18px; height: 18px; border-radius: 9px; text-align: center">4</span></button>
+      <sc-if value="{{bellOpen}}" hint-placeholder-val="{{ false }}">
+      <div class="pop" style="position: absolute; top: 48px; right: 0; width: 360px; max-width: calc(100vw - 32px); background: #fff; border: 1px solid #DCE4EE; border-radius: 12px; box-shadow: 0 14px 40px rgba(26,35,50,.16); z-index: 30; padding: 8px">
+        <div style="font-size: 12px; font-weight: 600; color: #5A6A7A; padding: 6px 8px">NOTIFICATIONS</div>
+        <sc-for list="{{attention}}" as="a" hint-placeholder-count="4"><button type="button" onClick="{{a.go}}" style="display: flex; width: 100%; gap: 10px; align-items: flex-start; text-align: left; border: 0; border-top: 1px solid #EDF1F6; background: #fff; padding: 10px 8px; cursor: pointer; font: inherit; color: inherit"><span class="chip {{a.tone}}" style="min-width: 62px; text-align: center">{{a.tag}}</span><span style="font-size: 13px; line-height: 1.4; font-weight: 600">{{a.title}}</span></button></sc-for>
+      </div>
+      </sc-if></div>
+      <button type="button" class="btn" onClick="{{startTour}}" style="background: #2BB5A0; border-color: #2BB5A0; color: #0B2E29; display: flex; align-items: center; gap: 8px"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 2l9 5-9 5z" fill="#0B2E29"></path></svg>Start guided demo</button>
+    </div>
+  </div>
+
+<!-- ============ OVERVIEW ============ -->
+<sc-if value="{{isOverview}}" hint-placeholder-val="{{ true }}">
+<section class="screen" data-k="overview" style="display: flex; flex-direction: column; gap: 20px">
+  <div>
+    <h1 style="margin: 0; font-size: 30px; font-weight: 800">Good morning, Morgan</h1>
+    <p style="margin: 6px 0 0; color: #5A6A7A; font-size: 15px">Two protocol changes are in flight on HLV-204. Here is where each one stands and what needs you today.</p>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
+    <div class="card {{hl.a4}}" style="padding: 20px; display: flex; flex-direction: column; gap: 14px">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><div style="font-weight: 700; font-size: 17px">Amendment 4 · protocol v5.0</div><span class="chip {{a4Tone}}">{{a4Chip}}</span></div>
+      <div style="font-size: 14px; color: #5A6A7A">Adds a Week 6 endoscopy, allows prior JAK inhibitor use, adds a 25 mg dose step and a quality-of-life endpoint.</div>
+      <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px" aria-label="Lifecycle">
+        <sc-for list="{{a4Steps}}" as="p" hint-placeholder-count="5"><div><div style="height: 4px; border-radius: 4px; background: {{p.bar}}"></div><div style="font-size: 11px; margin-top: 5px; color: {{p.fg}}; font-weight: {{p.w}}">{{p.label}}</div></div></sc-for>
+      </div>
+      <div style="display: flex; gap: 24px; flex-wrap: wrap">
+        <div><div style="font-size: 30px; font-weight: 800; color: #1E4D8C">Day 12</div><div style="font-size: 12px; color: #5A6A7A">{{a4DayLabel}}</div></div>
+        <div><div style="font-size: 30px; font-weight: 800">{{signedCount}} / 5</div><div style="font-size: 12px; color: #5A6A7A">functions signed off</div></div>
+        <div><div style="font-size: 30px; font-weight: 800">27</div><div style="font-size: 12px; color: #5A6A7A">downstream items found</div></div>
+      </div>
+      <div>
+        <div style="display: flex; height: 10px; border-radius: 99px; background: #E8EEF4; overflow: hidden"><div class="grow" style="width: 29%; background: #1E4D8C"></div></div>
+        <div style="display: flex; justify-content: space-between; font-size: 12px; color: #5A6A7A; margin-top: 6px"><span>Started 5 Dec</span><span>Target 16 Jan 2027 · industry average is about 260 days</span></div>
+      </div>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap"><button type="button" class="btn" onClick="{{goWs}}">Open review workspace</button><button type="button" class="btn ghost" onClick="{{goImpact}}">See impact map</button></div>
+    </div>
+    <div class="card {{hl.a3}}" style="padding: 20px; display: flex; flex-direction: column; gap: 14px">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><div style="font-weight: 700; font-size: 17px">Amendment 3 · protocol v4.0</div><span class="chip ok">Approved 4 Nov</span></div>
+      <div style="font-size: 14px; color: #5A6A7A">Adds liver tests at Weeks 2 and 4 and new liver-risk language. Patients on treatment must re-consent.</div>
+      <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px" aria-label="Lifecycle">
+        <sc-for list="{{a3Steps}}" as="p" hint-placeholder-count="5"><div><div style="height: 4px; border-radius: 4px; background: {{p.bar}}"></div><div style="font-size: 11px; margin-top: 5px; color: {{p.fg}}; font-weight: {{p.w}}">{{p.label}}</div></div></sc-for>
+      </div>
+      <div style="display: flex; gap: 24px; flex-wrap: wrap">
+        <div><div style="font-size: 30px; font-weight: 800; color: #136B5E">11 / 18</div><div style="font-size: 12px; color: #5A6A7A">sites live on v4.0</div></div>
+        <div><div style="font-size: 30px; font-weight: 800">7</div><div style="font-size: 12px; color: #5A6A7A">sites still on v3.0</div></div>
+        <div><div style="font-size: 30px; font-weight: 800">61 / 96</div><div style="font-size: 12px; color: #5A6A7A">patients re-consented</div></div>
+      </div>
+      <div>
+        <div style="display: flex; height: 10px; border-radius: 99px; background: #E8EEF4; overflow: hidden"><div class="grow" style="width: 61%; background: #2BB5A0"></div><div class="grow" style="width: 17%; background: #4A90E2; animation-delay: .15s"></div><div class="grow" style="width: 11%; background: #E9A23B; animation-delay: .3s"></div><div class="grow" style="width: 11%; background: #C2410C; animation-delay: .45s"></div></div>
+        <div style="display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: #5A6A7A; margin-top: 6px"><span>Live 11</span><span>Finishing setup 3</span><span>With ethics board 2</span><span>Stuck at ethics 2</span></div>
+      </div>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap"><button type="button" class="btn" onClick="{{goSites}}">Open site rollout board</button><button type="button" class="btn ghost" onClick="{{goPts}}">Re-consent list</button></div>
+    </div>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; align-items: start">
+  <div class="card span2 {{hl.attn}}" style="padding: 20px; grid-column: span 2">
+    <h2 style="margin: 0 0 12px; font-size: 18px">Needs your attention</h2>
+    <div style="display: flex; flex-direction: column">
+      <sc-for list="{{attention}}" as="a" hint-placeholder-count="4">
+        <div style="display: flex; gap: 14px; align-items: center; padding: 12px 0; border-top: 1px solid #EDF1F6; flex-wrap: wrap">
+          <span class="chip {{a.tone}}" style="min-width: 74px; text-align: center">{{a.tag}}</span>
+          <div style="flex: 1 1 320px; min-width: 0"><div style="font-weight: 600; font-size: 14px">{{a.title}}</div><div style="font-size: 13px; color: #5A6A7A; margin-top: 2px">{{a.body}}</div></div>
+          <button type="button" class="btn ghost" onClick="{{a.go}}">{{a.cta}}</button>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+  <div class="card" style="padding: 20px">
+    <h2 style="margin: 0 0 12px; font-size: 18px">Activity</h2>
+    <div style="display: flex; flex-direction: column; gap: 14px">
+      <sc-for list="{{activity}}" as="a" hint-placeholder-count="6">
+        <div style="display: flex; gap: 10px">
+          <div style="width: 8px; height: 8px; border-radius: 50%; background: {{a.dot}}; margin-top: 6px; flex: none"></div>
+          <div style="min-width: 0"><div style="font-size: 13px; line-height: 1.45">{{a.text}}</div><div style="font-size: 12px; color: #5A6A7A; margin-top: 2px">{{a.when}} · {{a.who}}</div></div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+  </div>
+</section>
+</sc-if>
+
+<!-- ============ WORKSPACE ============ -->
+<sc-if value="{{isWs}}" hint-placeholder-val="{{ false }}">
+<section class="screen" data-k="ws" style="display: flex; flex-direction: column; gap: 16px">
+  <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap">
+    <div>
+      <div style="font-size: 13px; color: #5A6A7A; font-weight: 600">AMENDMENT 4 · v4.0 → v5.0 DRAFT</div>
+      <h1 style="margin: 4px 0 0; font-size: 26px; font-weight: 800">Review workspace</h1>
+      <p style="margin: 4px 0 0; color: #5A6A7A; font-size: 14px">Every function reviews the same structured draft at the same time. Changes are tracked by protocol section.</p>
+    </div>
+    <div style="display: flex; gap: 8px; align-items: center"><span class="chip info">Day 12 of 42</span><span class="chip {{signTone}}">{{signedCount}} of 5 signed off</span></div>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; align-items: start">
+    <div class="card {{hl.sections}}" style="padding: 14px; display: flex; flex-direction: column; gap: 8px">
+      <div style="font-size: 12px; font-weight: 600; color: #5A6A7A; padding: 2px 4px">CHANGED SECTIONS</div>
+      <sc-for list="{{sections}}" as="s" hint-placeholder-count="5">
+        <button type="button" class="pick {{s.on}}" onClick="{{s.pick}}">
+          <span style="display: block; font-size: 12px; color: #5A6A7A" class="mono">§ {{s.num}}</span>
+          <span style="display: block; font-weight: 600; font-size: 14px; margin-top: 2px">{{s.name}}</span>
+          <span style="display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap"><span class="chip {{s.tone}}">{{s.state}}</span><span class="chip mute">{{s.cLabel}}</span></span>
+        </button>
+      </sc-for>
+    </div>
+    <div class="card span2 {{hl.draft}}" style="padding: 22px; grid-column: span 2; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+      <div style="display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; align-items: center">
+        <div><span class="mono" style="font-size: 12px; color: #5A6A7A">§ {{sec.num}} · M11 field: {{sec.field}}</span><h2 style="margin: 4px 0 0; font-size: 20px">{{sec.name}}</h2></div>
+        <div style="display: flex; gap: 6px; font-size: 12px; align-items: center"><span class="del" style="padding: 2px 6px; border-radius: 4px">removed</span><span class="ins" style="padding: 2px 6px; border-radius: 4px">added</span></div>
+      </div>
+      <div style="font-size: 15px; line-height: 1.7; background: #FBFCFE; border: 1px solid #EDF1F6; border-radius: 10px; padding: 16px 18px"><sc-for list="{{sec.segs}}" as="g" hint-placeholder-count="3"><span class="{{g.k}}">{{g.t}}</span></sc-for></div>
+      <div style="font-size: 13px; color: #5A6A7A"><strong style="color: #1A2332">Why:</strong> {{sec.why}}</div>
+      <div style="border-top: 1px solid #EDF1F6; padding-top: 14px; display: flex; flex-direction: column; gap: 12px">
+        <div style="font-size: 12px; font-weight: 600; color: #5A6A7A">COMMENTS ON THIS SECTION</div>
+        <sc-for list="{{sec.thread}}" as="c" hint-placeholder-count="2">
+          <div class="pop" style="display: flex; gap: 10px">
+            <div style="width: 30px; height: 30px; flex: none; border-radius: 50%; background: #E3EDFA; color: #1E4D8C; font-weight: 700; font-size: 12px; display: flex; align-items: center; justify-content: center">{{c.ini}}</div>
+            <div style="min-width: 0"><div style="font-size: 13px"><strong>{{c.who}}</strong> <span style="color: #5A6A7A">· {{c.role}} · {{c.when}}</span></div><div style="font-size: 14px; margin-top: 3px; line-height: 1.5">{{c.text}}</div></div>
+          </div>
+        </sc-for>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap">
+          <label for="reply" style="position: absolute; left: -9999px">Reply</label>
+          <input id="reply" value="{{draftText}}" onChange="{{onDraft}}" placeholder="Reply, or @mention a reviewer" style="flex: 1 1 240px; font: 14px Archivo, sans-serif; padding: 10px 12px; border: 1px solid #DCE4EE; border-radius: 8px; min-height: 40px; box-sizing: border-box">
+          <button type="button" class="btn ghost" onClick="{{postComment}}">Comment</button>
+        </div>
+      </div>
+    </div>
+    <div class="card {{hl.reviews}}" style="padding: 16px; display: flex; flex-direction: column; gap: 10px">
+      <div style="font-size: 12px; font-weight: 600; color: #5A6A7A">SIGN-OFFS · ALL IN PARALLEL</div>
+      <sc-for list="{{reviews}}" as="r" hint-placeholder-count="5">
+        <div style="border: 1px solid #EDF1F6; border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 6px">
+          <div style="display: flex; justify-content: space-between; gap: 8px; align-items: center"><strong style="font-size: 14px">{{r.fn}}</strong><span class="chip {{r.tone}}">{{r.state}}</span></div>
+          <div style="font-size: 13px; color: #5A6A7A">{{r.who}} · {{r.due}}</div>
+        </div>
+      </sc-for>
+      <sc-if value="{{signedOnly}}" hint-placeholder-val="{{ false }}"><button type="button" class="btn done">Clinical Ops signed off</button><button type="button" class="btn ghost" onClick="{{approveAll}}" style="margin-top: 8px; width: 100%">Fast-forward: Safety and Regulatory sign</button></sc-if>
+      <sc-if value="{{approved}}" hint-placeholder-val="{{ false }}"><div class="pop" style="background: #DDF3EF; color: #0F5A4F; border-radius: 10px; padding: 12px; font-size: 13px; line-height: 1.5"><strong style="display: block; font-size: 14px">Approved on day 12</strong>v5.0 is locked. Final documents generated and 18 ethics board packets sent to sites.</div></sc-if>
+      <sc-if value="{{notSigned}}" hint-placeholder-val="{{ true }}"><button type="button" class="btn" onClick="{{sign}}">Sign off for Clinical Ops</button></sc-if>
+      <div style="font-size: 12px; color: #5A6A7A; line-height: 1.5">Once all five sign, PRORSA locks v5.0, generates final documents and builds each site's ethics board packet.</div>
+    </div>
+  </div>
+</section>
+</sc-if>
+
+<!-- ============ IMPACT ============ -->
+<sc-if value="{{isImpact}}" hint-placeholder-val="{{ false }}">
+<section class="screen" data-k="impact" style="display: flex; flex-direction: column; gap: 16px">
+  <div>
+    <div style="font-size: 13px; color: #5A6A7A; font-weight: 600">AMENDMENT 4 · FOUND AUTOMATICALLY FROM THE v4.0 → v5.0 COMPARISON</div>
+    <h1 style="margin: 4px 0 0; font-size: 26px; font-weight: 800">Impact map</h1>
+    <p style="margin: 4px 0 0; color: #5A6A7A; font-size: 14px">Each change, and everything downstream it touches. Pick a change to see the affected items.</p>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px">
+    <div class="card" style="padding: 14px 16px"><div style="font-size: 26px; font-weight: 800">5</div><div style="font-size: 13px; color: #5A6A7A">protocol changes</div></div>
+    <div class="card" style="padding: 14px 16px"><div style="font-size: 26px; font-weight: 800">27</div><div style="font-size: 13px; color: #5A6A7A">downstream items</div></div>
+    <div class="card" style="padding: 14px 16px"><div style="font-size: 26px; font-weight: 800">18</div><div style="font-size: 13px; color: #5A6A7A">sites affected</div></div>
+    <div class="card" style="padding: 14px 16px"><div style="font-size: 26px; font-weight: 800">104</div><div style="font-size: 13px; color: #5A6A7A">patients to re-consent</div></div>
+    <div class="card" style="padding: 14px 16px"><div style="font-size: 26px; font-weight: 800">+$2,410</div><div style="font-size: 13px; color: #5A6A7A">site cost per patient</div></div>
+  </div>
+  <div class="card {{hl.matrix}}" style="overflow-x: auto">
+    <table class="t" style="min-width: 760px">
+      <thead><tr>
+        <th scope="col" style="width: 34%">Change</th><th scope="col" style="width: 11%; text-align: center">Consent</th><th scope="col" style="width: 11%; text-align: center">Visit schedule</th><th scope="col" style="width: 11%; text-align: center">Data forms</th><th scope="col" style="width: 11%; text-align: center">Drug supply</th><th scope="col" style="width: 11%; text-align: center">Budget</th><th scope="col" style="width: 11%; text-align: center">Training</th>
+      </tr></thead>
+      <tbody>
+        <sc-for list="{{changes}}" as="c" hint-placeholder-count="5">
+          <tr class="{{c.on}}" onClick="{{c.pick}}" style="cursor: pointer">
+            <th scope="row" style="text-align: left; font-weight: 400; padding: 11px 12px; border-bottom: 1px solid #EDF1F6"><button type="button" onClick="{{c.pick}}" style="border: 0; background: none; padding: 0; text-align: left; cursor: pointer; font: inherit; color: inherit"><span class="mono" style="font-size: 12px; color: #5A6A7A">{{c.id}}</span> <strong style="font-size: 14px">{{c.title}}</strong></button></th>
+            <td style="text-align: center"><span class="dot {{c.v1}}"></span></td><td style="text-align: center"><span class="dot {{c.v2}}"></span></td><td style="text-align: center"><span class="dot {{c.v3}}"></span></td><td style="text-align: center"><span class="dot {{c.v4}}"></span></td><td style="text-align: center"><span class="dot {{c.v5}}"></span></td><td style="text-align: center"><span class="dot {{c.v6}}"></span></td>
+          </tr>
+        </sc-for>
+      </tbody>
+    </table>
+    <div style="display: flex; gap: 18px; padding: 10px 14px; font-size: 12px; color: #5A6A7A; border-top: 1px solid #EDF1F6; flex-wrap: wrap"><span><span class="dot d-h" style="vertical-align: middle"></span> Major rework</span><span><span class="dot d-l" style="vertical-align: middle"></span> Minor update</span><span><span class="dot d-n" style="vertical-align: middle"></span> Not affected</span></div>
+  </div>
+  <div class="card {{hl.detail}}" style="padding: 20px; display: flex; flex-direction: column; gap: 12px">
+    <div style="display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; align-items: center"><h2 style="margin: 0; font-size: 18px">{{chg.id}} · {{chg.title}}</h2><span class="chip info">{{chg.count}} affected items</span></div>
+    <div style="font-size: 14px; color: #5A6A7A">{{chg.summary}}</div>
+    <div style="overflow-x: auto">
+    <table class="t" style="min-width: 680px">
+      <thead><tr><th scope="col" style="width: 18%">Area</th><th scope="col" style="width: 44%">What has to change</th><th scope="col" style="width: 18%">Owner</th><th scope="col" style="width: 20%">Status</th></tr></thead>
+      <tbody>
+        <sc-for list="{{chg.items}}" as="i" hint-placeholder-count="4">
+          <tr><td style="font-weight: 600">{{i.area}}</td><td>{{i.what}}</td><td style="color: #5A6A7A">{{i.owner}}</td><td><span class="chip {{i.tone}}">{{i.state}}</span></td></tr>
+        </sc-for>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+</sc-if>
+
+<!-- ============ DOCUMENTS ============ -->
+<sc-if value="{{isDocs}}" hint-placeholder-val="{{ false }}">
+<section class="screen" data-k="docs" style="display: flex; flex-direction: column; gap: 16px">
+  <div>
+    <div style="font-size: 13px; color: #5A6A7A; font-weight: 600">AMENDMENT 4 · DRAFTED FROM THE STRUCTURED PROTOCOL</div>
+    <h1 style="margin: 4px 0 0; font-size: 26px; font-weight: 800">Updated documents</h1>
+    <p style="margin: 4px 0 0; color: #5A6A7A; font-size: 14px">PRORSA redrafts every downstream document as the protocol changes. Owners review the redline instead of starting from a blank page.</p>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; align-items: start">
+    <div class="card" style="padding: 14px; display: flex; flex-direction: column; gap: 8px">
+      <sc-for list="{{docs}}" as="d" hint-placeholder-count="7">
+        <button type="button" class="pick {{d.on}}" onClick="{{d.pick}}">
+          <span style="display: flex; justify-content: space-between; gap: 8px; align-items: center"><span style="font-weight: 600; font-size: 14px">{{d.name}}</span><span class="chip {{d.tone}}">{{d.state}}</span></span>
+          <span style="display: block; font-size: 13px; color: #5A6A7A; margin-top: 4px">{{d.meta}}</span>
+        </button>
+      </sc-for>
+    </div>
+    <div class="card span2 {{hl.doc}}" style="padding: 22px; grid-column: span 2; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+      <div style="display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: center">
+        <div><div class="mono" style="font-size: 12px; color: #5A6A7A">{{doc.ver}}</div><h2 style="margin: 4px 0 0; font-size: 20px">{{doc.name}}</h2></div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap"><button type="button" class="btn ghost" onClick="{{dl}}">Download .docx</button><button type="button" class="btn" onClick="{{sendDoc}}">Send to {{doc.owner}}</button></div>
+      </div>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap"><span class="chip mute">{{doc.edits}}</span><span class="chip mute">Linked to {{doc.links}}</span></div>
+      <div style="border: 1px solid #DCE4EE; border-radius: 10px; padding: 26px 30px; background: #fff; font-family: Georgia, serif; font-size: 15px; line-height: 1.75; display: flex; flex-direction: column; gap: 16px">
+        <sc-for list="{{doc.paras}}" as="p" hint-placeholder-count="2">
+          <div><div style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 14px; margin-bottom: 4px">{{p.h}}</div><sc-for list="{{p.segs}}" as="g" hint-placeholder-count="3"><span class="{{g.k}}">{{g.t}}</span></sc-for></div>
+        </sc-for>
+      </div>
+      <div style="font-size: 13px; color: #5A6A7A">Reading level checked: grade 7.8 (target 8 or below). Each site's local wording and translations are produced from this master once it is approved.</div>
+    </div>
+  </div>
+</section>
+</sc-if>
+
+<!-- ============ SITES ============ -->
+<sc-if value="{{isSites}}" hint-placeholder-val="{{ false }}">
+<section class="screen" data-k="sites" style="display: flex; flex-direction: column; gap: 16px">
+  <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap">
+    <div>
+      <div style="font-size: 13px; color: #5A6A7A; font-weight: 600">AMENDMENT 3 · v3.0 → v4.0 · PACKETS SENT 4 NOV (DAY 43)</div>
+      <h1 style="margin: 4px 0 0; font-size: 26px; font-weight: 800">Site rollout board</h1>
+      <p style="margin: 4px 0 0; color: #5A6A7A; font-size: 14px">Every site, every step, in one place. Sites flagged slow are behind the study's typical pace for their current step. Click a site for its full timeline.</p>
+    </div>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px">
+    <div class="card" style="padding: 14px 16px"><div style="font-size: 26px; font-weight: 800; color: #136B5E">11 of 18</div><div style="font-size: 13px; color: #5A6A7A">sites live on v4.0</div></div>
+    <div class="card" style="padding: 14px 16px"><div style="font-size: 26px; font-weight: 800; color: #8A4B00">7</div><div style="font-size: 13px; color: #5A6A7A">sites still running v3.0</div></div>
+    <div class="card" style="padding: 14px 16px"><div style="font-size: 26px; font-weight: 800">31 days</div><div style="font-size: 13px; color: #5A6A7A">median to go live (industry ~215)</div></div>
+    <div class="card" style="padding: 14px 16px"><div style="font-size: 26px; font-weight: 800">61 / 96</div><div style="font-size: 13px; color: #5A6A7A">patients re-consented</div></div>
+    <div class="card" style="padding: 14px 16px"><div style="font-size: 26px; font-weight: 800; color: #A12424">{{slowCount}}</div><div style="font-size: 13px; color: #5A6A7A">sites flagged slow</div></div>
+  </div>
+  <div style="display: flex; gap: 4px; background: #E8EEF4; padding: 4px; border-radius: 10px; align-self: flex-start; flex-wrap: wrap" role="group" aria-label="Filter sites">
+    <sc-for list="{{siteFilters}}" as="f" hint-placeholder-count="4"><button type="button" class="seg {{f.on}}" onClick="{{f.pick}}">{{f.label}}</button></sc-for>
+  </div>
+  <div class="card {{hl.sites}}" style="overflow-x: auto">
+    <table class="t" style="min-width: 980px">
+      <thead><tr>
+        <th scope="col" style="width: 22%">Site</th><th scope="col" style="width: 12%">Ethics board</th><th scope="col" style="width: 11%">Budget</th><th scope="col" style="width: 10%">Staff trained</th><th scope="col" style="width: 11%">Re-consent</th><th scope="col" style="width: 8%">Version</th><th scope="col" style="width: 12%">Status</th><th scope="col" style="width: 14%">Action</th>
+      </tr></thead>
+      <tbody>
+        <sc-for list="{{sites}}" as="s" hint-placeholder-count="8">
+          <tr class="{{s.rowCls}}">
+            <th scope="row" style="text-align: left; font-weight: 400; padding: 11px 12px; border-bottom: 1px solid #EDF1F6"><button type="button" class="rowbtn" onClick="{{s.open}}"><span class="nm" style="display: block; font-weight: 600; font-size: 14px">{{s.name}}</span><span style="display: block; font-size: 12px; color: #5A6A7A"><span class="mono">{{s.id}}</span> · {{s.city}}</span></button></th>
+            <td><span class="chip {{s.ethTone}}">{{s.eth}}</span></td>
+            <td><span class="chip {{s.budTone}}">{{s.bud}}</span></td>
+            <td><div style="font-size: 13px; font-weight: 600">{{s.trained}}</div><div style="height: 6px; background: #E8EEF4; border-radius: 9px; margin-top: 5px; width: 80px; overflow: hidden"><div style="height: 6px; background: #4A90E2; width: {{s.trainPct}}"></div></div></td>
+            <td style="font-size: 13px"><strong>{{s.rc}}</strong> <span style="color: #5A6A7A">patients</span></td>
+            <td><span class="mono" style="font-size: 13px; font-weight: 600; color: {{s.verColor}}">{{s.ver}}</span></td>
+            <td><div style="font-size: 13px; font-weight: 600; color: {{s.statColor}}">{{s.status}}</div><div style="font-size: 12px; color: #5A6A7A">{{s.note}}</div></td>
+            <td>
+              <sc-if value="{{s.canNudge}}" hint-placeholder-val="{{ false }}"><button type="button" class="btn ghost" onClick="{{s.nudge}}" style="padding: 8px 10px">{{s.cta}}</button></sc-if>
+              <sc-if value="{{s.nudged}}" hint-placeholder-val="{{ false }}"><span class="chip ok">Sent just now</span></sc-if>
+              <sc-if value="{{s.isLive}}" hint-placeholder-val="{{ true }}"><span style="font-size: 12px; color: #5A6A7A">Live {{s.liveOn}}</span></sc-if>
+              <sc-if value="{{s.onTrack}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; color: #5A6A7A">On track</span></sc-if>
+            </td>
+          </tr>
+        </sc-for>
+      </tbody>
+    </table>
+  </div>
+  <div style="font-size: 13px; color: #5A6A7A">Reminders go to the site's study coordinator with the missing item attached (for example the budget amendment or the ethics board's question letter). Every reminder is logged for the trial master file.</div>
+</section>
+</sc-if>
+
+<!-- ============ RE-CONSENT ============ -->
+<sc-if value="{{isPts}}" hint-placeholder-val="{{ false }}">
+<section class="screen" data-k="pts" style="display: flex; flex-direction: column; gap: 16px">
+  <div>
+    <div style="font-size: 13px; color: #5A6A7A; font-weight: 600">AMENDMENT 3 · CONSENT FORM v4.0 (NEW LIVER-RISK LANGUAGE)</div>
+    <h1 style="margin: 4px 0 0; font-size: 26px; font-weight: 800">Re-consent list</h1>
+    <p style="margin: 4px 0 0; color: #5A6A7A; font-size: 14px">Every patient on treatment who must sign the new form, and the visit by which it has to happen. Pulled from the visit schedule in the data system.</p>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px">
+    <div class="card" style="padding: 14px 16px"><div style="font-size: 26px; font-weight: 800; color: #136B5E">61</div><div style="font-size: 13px; color: #5A6A7A">re-consented</div></div>
+    <div class="card" style="padding: 14px 16px"><div style="font-size: 26px; font-weight: 800">4</div><div style="font-size: 13px; color: #5A6A7A">booked at their next visit</div></div>
+    <div class="card" style="padding: 14px 16px"><div style="font-size: 26px; font-weight: 800; color: #8A4B00">29</div><div style="font-size: 13px; color: #5A6A7A">waiting for their site to go live</div></div>
+    <div class="card" style="padding: 14px 16px"><div style="font-size: 26px; font-weight: 800; color: #A12424">2</div><div style="font-size: 13px; color: #5A6A7A">visit passed without re-consent</div></div>
+  </div>
+  <div style="display: flex; gap: 4px; background: #E8EEF4; padding: 4px; border-radius: 10px; align-self: flex-start; flex-wrap: wrap" role="group" aria-label="Filter patients">
+    <sc-for list="{{ptFilters}}" as="f" hint-placeholder-count="3"><button type="button" class="seg {{f.on}}" onClick="{{f.pick}}">{{f.label}}</button></sc-for>
+  </div>
+  <div class="card {{hl.pts}}" style="overflow-x: auto">
+    <table class="t" style="min-width: 880px">
+      <thead><tr>
+        <th scope="col" style="width: 12%">Patient</th><th scope="col" style="width: 24%">Site</th><th scope="col" style="width: 12%">On form</th><th scope="col" style="width: 18%">Re-consent by</th><th scope="col" style="width: 18%">Status</th><th scope="col" style="width: 16%">Coordinator</th>
+      </tr></thead>
+      <tbody>
+        <sc-for list="{{pts}}" as="p" hint-placeholder-count="8">
+          <tr>
+            <th scope="row" style="text-align: left; padding: 11px 12px; border-bottom: 1px solid #EDF1F6"><span class="mono" style="font-size: 13px; font-weight: 600">{{p.id}}</span></th>
+            <td><div style="font-size: 13px; font-weight: 600">{{p.site}}</div><div style="font-size: 12px; color: #5A6A7A">Site {{p.sid}} · {{p.siteState}}</div></td>
+            <td><span class="mono" style="font-size: 13px">{{p.form}}</span></td>
+            <td><div style="font-size: 13px; font-weight: 600">{{p.visit}}</div><div style="font-size: 12px; color: #5A6A7A">{{p.date}}</div></td>
+            <td><span class="chip {{p.tone}}">{{p.state}}</span></td>
+            <td style="font-size: 13px; color: #5A6A7A">{{p.crc}}</td>
+          </tr>
+        </sc-for>
+      </tbody>
+    </table>
+  </div>
+</section>
+</sc-if>
+
+</div>
+</main>
+
+<sc-if value="{{siteOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; inset: 0; background: rgba(26,35,50,.45); z-index: 40; display: flex; justify-content: flex-end">
+  <button type="button" aria-label="Close site details" onClick="{{closeSite}}" style="flex: 1; border: 0; background: transparent; cursor: pointer"></button>
+  <div class="pop" role="dialog" aria-label="Site details" style="width: 460px; max-width: 100%; background: #fff; height: 100%; overflow-y: auto; box-sizing: border-box; padding: 24px; display: flex; flex-direction: column; gap: 18px; box-shadow: -12px 0 40px rgba(26,35,50,.2)">
+    <div style="display: flex; justify-content: space-between; gap: 12px; align-items: flex-start">
+      <div><div class="mono" style="font-size: 12px; color: #5A6A7A">SITE {{site.id}} · {{site.city}}</div><h2 style="margin: 4px 0 0; font-size: 22px">{{site.name}}</h2><div style="font-size: 13px; color: #5A6A7A; margin-top: 4px">PI {{site.pi}} · Coordinator {{site.crc}}</div></div>
+      <button type="button" aria-label="Close" onClick="{{closeSite}}" style="width: 40px; height: 40px; flex: none; border-radius: 10px; border: 1px solid #DCE4EE; background: #fff; cursor: pointer; font-size: 18px; color: #1A2332">×</button>
+    </div>
+    <div style="display: flex; gap: 8px; flex-wrap: wrap"><span class="chip {{site.verTone}}">Running {{site.ver}}</span><span class="chip mute">{{site.rc}} re-consented</span><span class="chip mute">Day 43 since packet</span></div>
+    <div>
+      <div style="font-size: 12px; font-weight: 600; color: #5A6A7A; margin-bottom: 10px">ROLLOUT TIMELINE</div>
+      <sc-for list="{{site.steps}}" as="t" hint-placeholder-count="7">
+        <div style="display: flex; gap: 12px">
+          <div style="display: flex; flex-direction: column; align-items: center; flex: none; width: 18px"><div style="width: 14px; height: 14px; border-radius: 50%; box-sizing: border-box; background: {{t.fill}}; border: 2px solid {{t.ring}}; margin-top: 3px"></div><div style="width: 2px; flex: 1; background: #E8EEF4; min-height: 18px"></div></div>
+          <div style="padding-bottom: 14px; min-width: 0"><div style="font-size: 14px; font-weight: 600; color: {{t.fg}}">{{t.label}}</div><div style="font-size: 12px; color: #5A6A7A; margin-top: 2px">{{t.meta}}</div></div>
+        </div>
+      </sc-for>
+    </div>
+    <div>
+      <div style="font-size: 12px; font-weight: 600; color: #5A6A7A; margin-bottom: 8px">AUTOMATIC FOLLOW-UP LOG</div>
+      <sc-for list="{{site.log}}" as="l" hint-placeholder-count="2"><div style="font-size: 13px; padding: 8px 0; border-top: 1px solid #EDF1F6"><strong>{{l.when}}</strong> · {{l.text}}</div></sc-for>
+    </div>
+    <sc-if value="{{site.canNudge}}" hint-placeholder-val="{{ false }}"><button type="button" class="btn" onClick="{{site.nudge}}">{{site.cta}}</button></sc-if>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{toastOn}}" hint-placeholder-val="{{ false }}">
+<div class="pop" role="status" style="position: fixed; top: 20px; left: 50%; margin-left: -200px; width: 400px; max-width: calc(100% - 32px); box-sizing: border-box; background: #136B5E; color: #fff; border-radius: 12px; padding: 12px 16px; font-size: 14px; font-weight: 600; z-index: 60; display: flex; gap: 10px; align-items: center; box-shadow: 0 10px 30px rgba(26,35,50,.25)"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" style="flex: none"><path d="M4 9.5l3 3 7-7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{toast}}</div>
+</sc-if>
+
+<sc-if value="{{tourOn}}" hint-placeholder-val="{{ false }}">
+<div class="pop" role="dialog" aria-label="Guided demo" style="position: fixed; {{tourPos}}; bottom: 24px; width: 400px; max-width: calc(100% - 32px); box-sizing: border-box; background: #1A2332; color: #fff; border-radius: 16px; padding: 22px; z-index: 50; box-shadow: 0 20px 50px rgba(26,35,50,.35); display: flex; flex-direction: column; gap: 12px">
+  <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><span style="font-size: 12px; font-weight: 600; letter-spacing: .06em; color: #7FD9CA">GUIDED DEMO · {{step.n}} OF {{stepTotal}}</span><button type="button" onClick="{{endTour}}" style="border: 0; background: transparent; color: #C9D6E6; font: 600 13px Archivo, sans-serif; cursor: pointer; padding: 8px">Exit</button></div>
+  <div style="font-size: 20px; font-weight: 800; line-height: 1.25">{{step.title}}</div>
+  <div style="font-size: 14px; line-height: 1.6; color: #D5DEEA">{{step.body}}</div>
+  <sc-if value="{{step.hasStat}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 2px; background: #24324A; border-radius: 10px; padding: 10px 14px"><span style="font-size: 24px; font-weight: 800; color: #7FD9CA; white-space: nowrap">{{step.stat}}</span><span style="font-size: 13px; line-height: 1.45; color: #C9D6E6">{{step.statLabel}}</span></div></sc-if>
+  <sc-if value="{{showCta}}" hint-placeholder-val="{{ false }}"><a href="{{ctaHref}}" style="display: block; text-align: center; background: #fff; color: #1E4D8C; font: 700 14px Archivo, sans-serif; border-radius: 8px; padding: 12px; text-decoration: none">Register interest in PRORSA</a></sc-if>
+  <div style="display: flex; gap: 5px"><sc-for list="{{stepDots}}" as="d" hint-placeholder-count="10"><div style="height: 4px; flex: 1; border-radius: 4px; background: {{d.c}}"></div></sc-for></div>
+  <div style="display: flex; justify-content: space-between; gap: 8px">
+    <button type="button" onClick="{{tourBack}}" style="border: 1px solid #3A4A63; background: transparent; color: #fff; font: 600 13px Archivo, sans-serif; border-radius: 8px; padding: 10px 14px; cursor: pointer; min-height: 40px">Back</button>
+    <button type="button" onClick="{{tourNext}}" style="border: 0; background: #2BB5A0; color: #0B2E29; font: 700 13px Archivo, sans-serif; border-radius: 8px; padding: 10px 18px; cursor: pointer; min-height: 40px">{{step.next}}</button>
+  </div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"start":{"editor":null},"ctaHref":{"editor":null},"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { approved: false, screen: props.start || 'overview', sec: 0, chg: 0, doc: 0, siteF: 'all', ptF: 'open', signed: false, nudged: {}, tour: -1, toast: '', draft: '', extra: {}, site: null, q: '', bell: false };
+  }
+  flash(msg) {
+    this.setState({ toast: msg });
+    clearTimeout(this._t);
+    this._t = setTimeout(() => this.setState({ toast: '' }), 2800);
+  }
+  componentWillUnmount() { clearTimeout(this._t); }
+  componentDidUpdate(pp, ps) {
+    if (ps.screen !== this.state.screen && typeof window !== 'undefined' && window.scrollTo) window.scrollTo(0, 0);
+  }
+  renderVals() {
+    const st = this.state;
+    const go = (s) => () => this.setState({ screen: s, bell: false, q: '' });
+    const nav = (items) => items.map(([id, label]) => ({ label, on: st.screen === id ? 'on' : '', go: go(id) }));
+    const S = (t) => ({ t, k: 'same' }), D = (t) => ({ t, k: 'del' }), I = (t) => ({ t, k: 'ins' });
+
+    const sections = [
+      { num: '8.1', name: 'Schedule of activities', field: 'SoA.Visits', state: 'Needs Safety', tone: 'warn', comments: 3,
+        segs: [S('Endoscopy with biopsy will be performed at Screening and '), D('Week 12'), I('Week 6 and Week 12'), S('. '), I('The Week 6 endoscopy uses the same central reader and may be done within ±5 days of the scheduled visit. '), S('Partial Mayo score is collected at every treatment visit.')],
+        why: 'An earlier read of mucosal healing lets the futility analysis run 6 weeks sooner.',
+        thread: [
+          { ini: 'AO', who: 'Dr. Amara Okafor', role: 'Safety', when: '2 h ago', text: 'A second endoscopy in 6 weeks adds procedure risk. Can we add bowel-prep tolerability to the AE guidance and the consent form?' },
+          { ini: 'PR', who: 'Dr. Priya Raman', role: 'Medical', when: '1 h ago', text: 'Agreed. PRORSA has already flagged consent §4 and the safety guide. I accepted both drafts.' },
+          { ini: 'ME', who: 'Morgan Ellis', role: 'Clinical Ops', when: '40 min ago', text: '@Jun Watanabe two EU sites need endoscopy suite capacity checked before we commit to ±5 days.' } ] },
+      { num: '5.2', name: 'Exclusion criteria', field: 'Eligibility.Exclusion', state: 'Agreed', tone: 'ok', comments: 1,
+        segs: [S('Exclusion 7: Prior exposure to '), D('any JAK inhibitor or '), S('more than two advanced therapies for ulcerative colitis'), I(', or prior JAK inhibitor use stopped for a safety reason'), S('.')],
+        why: 'Screen failure from prior JAK use was 23% at US sites. Allowing it should lift enrollment by about 4 patients a month.',
+        thread: [ { ini: 'TL', who: 'Tomás Lindqvist', role: 'Biostatistics', when: 'Yesterday', text: 'Fine with this. I added prior JAK use as a stratification factor in SAP §6.2. PRORSA linked the change.' } ] },
+      { num: '6.1', name: 'Dosing and titration', field: 'Intervention.Dose', state: 'In review', tone: 'info', comments: 2,
+        segs: [S('Participants start on 50 mg once daily. '), I('Participants with a grade 2 or higher lab abnormality may step down to 25 mg once daily for up to 4 weeks, then return to 50 mg if resolved. '), S('Dose changes are recorded in the drug assignment system.')],
+        why: 'Gives investigators an option before stopping treatment. Discontinuations for lab abnormalities were 9% in Part A.',
+        thread: [ { ini: 'JW', who: 'Jun Watanabe', role: 'Regulatory', when: '3 h ago', text: 'Needs the new 25 mg kit in the IMPD update for the EU submission. Checking with CMC on stability data.' } ] },
+      { num: '9.4', name: 'Secondary endpoints', field: 'Objectives.Secondary', state: 'Agreed', tone: 'ok', comments: 0,
+        segs: [S('Change from baseline in partial Mayo score at Week 12'), I('; change from baseline in IBDQ quality-of-life score at Weeks 6 and 12'), S('.')],
+        why: 'Payers asked for patient-reported quality-of-life data in the Phase 3 design.', thread: [] },
+      { num: '1.0', name: 'Synopsis and contacts', field: 'Synopsis', state: 'Agreed', tone: 'ok', comments: 0,
+        segs: [S('Medical monitor: '), D('Dr. L. Brandt'), I('Dr. Priya Raman'), S('. Planned enrollment: 180 participants across '), D('16'), I('18'), S(' sites.')],
+        why: 'Administrative update. No site retraining needed.', thread: [] } ];
+    const sec = { ...sections[st.sec], thread: sections[st.sec].thread.concat(st.extra[st.sec] || []) };
+    const signedCount = st.approved ? 5 : st.signed ? 3 : 2;
+    const reviews = [
+      { fn: 'Medical', who: 'Dr. Priya Raman', due: 'signed 14 Dec', state: 'Signed', tone: 'ok' },
+      { fn: 'Biostatistics', who: 'Tomás Lindqvist', due: 'signed 15 Dec', state: 'Signed', tone: 'ok' },
+      st.approved ? { fn: 'Safety', who: 'Dr. Amara Okafor', due: 'signed just now', state: 'Signed', tone: 'ok' } : { fn: 'Safety', who: 'Dr. Amara Okafor', due: 'due 18 Dec', state: '2 open comments', tone: 'warn' },
+      st.approved ? { fn: 'Regulatory', who: 'Jun Watanabe', due: 'signed just now', state: 'Signed', tone: 'ok' } : { fn: 'Regulatory', who: 'Jun Watanabe', due: 'due 19 Dec', state: 'Reviewing', tone: 'info' },
+      { fn: 'Clinical Ops', who: 'Morgan Ellis (you)', due: st.signed ? 'signed just now' : 'due 19 Dec', state: st.signed ? 'Signed' : 'Your turn', tone: st.signed ? 'ok' : 'info' } ];
+
+    const H = 'd-h', L = 'd-l', N = 'd-n';
+    const changes = [
+      { id: 'C1', title: 'Add Week 6 endoscopy', v: [H, H, H, N, H, H], summary: 'New procedure visit for all 104 patients on treatment. Every site needs a budget amendment and endoscopy staff need the central-reader procedure.',
+        items: [ ['Consent', 'Add Week 6 endoscopy, bowel prep and procedure risks to §4', 'Medical writing', 'Draft ready', 'ok'], ['Visit schedule', 'Insert visit 5a (Week 6, ±5 days); shift windows for visits 6 and 7', 'Clinical Ops', 'Draft ready', 'ok'], ['Data forms', 'New Endoscopy W6 form; Mayo endoscopic subscore; reader ID field', 'Data management', 'Spec drafted', 'info'], ['Budget', '+$1,850 per patient; 18 site budget amendments', 'Site contracts', 'Template ready', 'info'], ['Training', 'Central reader video upload module, 20 min', 'Clinical Ops', 'Not started', 'mute'], ['Vendors', 'Central endoscopy reader change order', 'Vendor mgmt', 'Not started', 'mute'] ] },
+      { id: 'C2', title: 'Allow prior JAK inhibitor use', v: [L, N, H, N, N, L], summary: 'Changes who can enroll. No impact on patients already in the study, so no re-consent for this change alone.',
+        items: [ ['Data forms', 'Eligibility checklist and prior-medication form gain JAK history fields', 'Data management', 'Spec drafted', 'info'], ['Consent', 'Eligibility wording in the plain-language summary', 'Medical writing', 'Draft ready', 'ok'], ['Training', 'Screening update for coordinators, 5 min', 'Clinical Ops', 'Draft ready', 'ok'], ['Stats plan', 'Add stratification factor in SAP §6.2', 'Biostatistics', 'Done', 'ok'] ] },
+      { id: 'C3', title: 'Add 25 mg dose step', v: [H, L, H, H, L, H], summary: 'New kit strength. Drug supply must be in place before any site goes live on v5.0.',
+        items: [ ['Drug supply', 'New 25 mg kit; forecast 1,200 bottles; label text for 5 countries', 'Supply chain', 'Forecast ready', 'info'], ['Drug assignment', 'Add step-down rule to the randomization system', 'IRT vendor', 'Not started', 'mute'], ['Consent', 'Describe the possible dose reduction', 'Medical writing', 'Draft ready', 'ok'], ['Data forms', 'Dose-change reason codes', 'Data management', 'Spec drafted', 'info'], ['Training', 'Pharmacist dispensing update', 'Clinical Ops', 'Not started', 'mute'] ] },
+      { id: 'C4', title: 'Add quality-of-life endpoint', v: [L, L, H, N, L, L], summary: 'Patients fill in a 32-question survey on the tablet at Weeks 0, 6 and 12.',
+        items: [ ['Data forms', 'Add IBDQ survey to the patient tablet app', 'ePRO vendor', 'Quote requested', 'warn'], ['Budget', '+$560 per patient for coordinator time', 'Site contracts', 'Template ready', 'info'], ['Consent', 'Mention the questionnaire and time needed', 'Medical writing', 'Draft ready', 'ok'] ] },
+      { id: 'C5', title: 'Update synopsis and contacts', v: [N, N, N, N, N, L], summary: 'Administrative only. Sites are notified; no ethics board approval or re-consent needed.',
+        items: [ ['Training', 'Contact sheet update in the site binder', 'Clinical Ops', 'Draft ready', 'ok'] ] } ];
+    const chgRows = changes.map((c, i) => ({ id: c.id, title: c.title, on: st.chg === i ? 'on' : '', pick: () => this.setState({ chg: i }), v1: c.v[0], v2: c.v[1], v3: c.v[2], v4: c.v[3], v5: c.v[4], v6: c.v[5] }));
+    const cc = changes[st.chg];
+    const chg = { id: cc.id, title: cc.title, summary: cc.summary, count: cc.items.length, items: cc.items.map(([area, what, owner, state, tone]) => ({ area, what, owner, state, tone })) };
+
+    const docs = [
+      { name: 'Master consent form', ver: 'ICF master · v4.0 → v5.0 draft 2', state: 'Medical review', tone: 'info', meta: '9 edits from 4 changes · English master', edits: '9 tracked edits', links: 'C1, C2, C3, C4', owner: 'Medical',
+        paras: [ { h: '4. What will happen during the study?', segs: [S('You will have a colonoscopy (a camera exam of your bowel) at the start of the study '), D('and at Week 12'), I('and again at Weeks 6 and 12'), S('. '), I('Before each colonoscopy you will need to drink a bowel-cleansing liquid the day before. '), S('Each exam takes about 30 minutes.')] },
+                 { h: '5. What are the possible risks?', segs: [S('Colonoscopy can cause cramping, bloating and, rarely, bleeding or a tear in the bowel. '), I('Because you will have one more colonoscopy than before, your chance of these risks is slightly higher. The bowel-cleansing liquid may cause nausea or dehydration.')] },
+                 { h: '6. Your study medicine', segs: [S('You will take 50 mg once a day. '), I('If some of your blood tests change, your study doctor may lower your dose to 25 mg for up to 4 weeks.')] },
+                 { h: '7. Questionnaires', segs: [I('At three visits you will answer questions about how your illness affects daily life. This takes about 15 minutes.')] } ] },
+      { name: 'Schedule of activities', ver: 'SoA table · v5.0 draft', state: 'Ready', tone: 'ok', meta: 'Visit 5a added · 2 windows shifted', edits: '1 visit added, 2 windows moved', links: 'C1, C4', owner: 'Clinical Ops',
+        paras: [ { h: 'Visit 5a · Week 6 (±5 days)', segs: [I('Endoscopy with biopsy (central reader) · Partial Mayo score · IBDQ questionnaire · Adverse event review · Concomitant medications')] }, { h: 'Visit 6 · Week 8', segs: [S('Window '), D('±3 days'), I('±5 days'), S(' to allow recovery from the Week 6 endoscopy.')] } ] },
+      { name: 'Data form change spec', ver: 'eCRF spec · 14 field changes', state: 'Data mgmt', tone: 'info', meta: '1 new form · 9 new fields · 4 edits', edits: '14 field changes', links: 'C1, C2, C3, C4', owner: 'Data management',
+        paras: [ { h: 'New form: ENDO_W6', segs: [I('MAYO_ENDO (0–3, required) · READER_ID (text) · BIOPSY_TAKEN (Y/N) · PROC_DATE (date, within ±5 days of visit 5a)')] }, { h: 'Form PRIOR_MED', segs: [I('JAK_PRIOR (Y/N) · JAK_STOP_REASON (efficacy, safety, other)')] } ] },
+      { name: 'Pharmacy manual addendum', ver: 'Pharmacy manual · addendum 2', state: 'Draft', tone: 'mute', meta: '25 mg kit dispensing and returns', edits: '3 sections added', links: 'C3', owner: 'Supply chain',
+        paras: [ { h: '3.4 Dose step-down', segs: [I('When the drug assignment system returns a 25 mg kit, dispense one bottle (28 tablets). Return unused 50 mg bottles to the depot at the next shipment.')] } ] },
+      { name: 'Site budget amendment', ver: 'Budget template · per site', state: 'Ready', tone: 'ok', meta: '+$2,410 per patient · 18 sites', edits: '3 new line items', links: 'C1, C4', owner: 'Site contracts',
+        paras: [ { h: 'New per-patient items', segs: [I('Week 6 endoscopy with biopsy: $1,850 · IBDQ administration, 3 visits: $560 · Total added per patient: $2,410')] } ] },
+      { name: 'Ethics board packets', ver: st.approved ? '18 site packets · sent 17 Dec' : '18 site packets · held until sign-off', state: st.approved ? 'Sent' : 'Queued', tone: st.approved ? 'ok' : 'mute', meta: 'Cover letter, summary of changes, ICF redline', edits: '18 packets', links: 'all changes', owner: 'Regulatory',
+        paras: [ { h: 'Summary of changes (cover letter excerpt)', segs: [I('Protocol HLV-204 Amendment 4 (v5.0) adds one endoscopy at Week 6, broadens eligibility to patients with prior JAK inhibitor use stopped for reasons other than safety, introduces an optional 25 mg dose step-down, and adds a quality-of-life questionnaire. Participants currently on treatment will be asked to re-consent at their next visit.')] } ] },
+      { name: 'Site training deck', ver: 'Training · 12 slides + 5-question quiz', state: 'Draft', tone: 'mute', meta: '~25 min · tracked per staff member', edits: '12 slides', links: 'C1, C2, C3', owner: 'Clinical Ops',
+        paras: [ { h: 'Slide 4 · What changes at Week 6', segs: [I('Book the endoscopy suite when Visit 5a is scheduled. Upload the video to the central reader within 48 hours.')] } ] } ];
+    const docRows = docs.map((d, i) => ({ ...d, on: st.doc === i ? 'on' : '', pick: () => this.setState({ doc: i }) }));
+
+    // Sites: [id, name, city, eth, ethTone, bud, budTone, trained, tot, rc, ver, status, note, kind, cta, liveOn]
+    const raw = [
+      ['101', 'Lakeshore Digestive Health', 'Chicago, US', 'Approved', 'ok', 'Signed', 'ok', 6, 6, '9 / 9', 'v4.0', 'Live', '', 'live', '', '18 Nov'],
+      ['102', 'Bayview Gastroenterology', 'Tampa, US', 'Approved', 'ok', 'Signed', 'ok', 7, 7, '11 / 12', 'v4.0', 'Live', '1 booked 22 Dec', 'live', '', '20 Nov'],
+      ['104', 'Northgate University Hospital', 'Toronto, CA', 'Approved', 'ok', 'Pending 21 d', 'warn', 3, 6, '0 / 7', 'v3.0', 'Budget pending', 'Typical: 10 days', 'slow', 'Chase budget', ''],
+      ['105', 'Mont-Royal IBD Clinic', 'Montreal, CA', 'Questions', 'bad', 'Signed', 'ok', 5, 5, '0 / 6', 'v3.0', 'Ethics questions', 'Open 9 days', 'slow', 'Draft response', ''],
+      ['106', 'Rheinufer Klinikum', 'Cologne, DE', 'Approved', 'ok', 'Signed', 'ok', 8, 8, '7 / 8', 'v4.0', 'Live', '', 'live', '', '1 Dec'],
+      ['107', 'Elbtal Gastro Research', 'Dresden, DE', 'Submitted', 'info', 'Signed', 'ok', 4, 5, '0 / 3', 'v3.0', 'With ethics board', 'Day 30, typical 35', 'track', '', ''],
+      ['108', 'Westpark University Clinic', 'Munich, DE', 'Approved', 'ok', 'Signed', 'ok', 6, 6, '6 / 6', 'v4.0', 'Live', '', 'live', '', '27 Nov'],
+      ['109', 'Hospital Costa Brava', 'Girona, ES', 'Submitted', 'info', 'Signed', 'ok', 3, 4, '0 / 4', 'v3.0', 'With ethics board', 'Day 26, typical 35', 'track', '', ''],
+      ['110', 'Clínica Meseta Norte', 'Valladolid, ES', 'Not submitted', 'bad', 'Not started', 'mute', 0, 4, '0 / 3', 'v3.0', 'Packet not filed', '2 reminders sent', 'slow', 'Escalate to CRA', ''],
+      ['111', 'Wisła Medical Center', 'Kraków, PL', 'Approved', 'ok', 'Signed', 'ok', 5, 5, '5 / 5', 'v4.0', 'Live', '', 'live', '', '4 Dec'],
+      ['112', 'Baltic Coast Hospital', 'Gdańsk, PL', 'Approved', 'ok', 'Signed', 'ok', 2, 5, '0 / 4', 'v3.0', 'Training', '3 staff overdue', 'slow', 'Remind staff', ''],
+      ['113', 'Prairie Gastro Partners', 'Omaha, US', 'Approved', 'ok', 'Signed', 'ok', 4, 4, '4 / 5', 'v4.0', 'Live', '', 'live', '', '19 Nov'],
+      ['114', 'Saltmarsh Digestive Institute', 'Charleston, US', 'Approved', 'ok', 'Signed', 'ok', 5, 5, '6 / 6', 'v4.0', 'Live', '', 'live', '', '21 Nov'],
+      ['115', 'Piedmont Valley Research', 'Greenville, US', 'Approved', 'ok', 'Signed', 'ok', 4, 4, '3 / 5', 'v4.0', 'Live', '2 booked this week', 'live', '', '24 Nov'],
+      ['116', 'Red Mesa GI Research', 'Albuquerque, US', 'Approved', 'ok', 'Signed', 'ok', 3, 3, '4 / 4', 'v4.0', 'Live', '', 'live', '', '25 Nov'],
+      ['117', 'Silverlake IBD Center', 'Portland, US', 'Approved', 'ok', 'Signed', 'ok', 6, 6, '6 / 7', 'v4.0', 'Live', '', 'live', '', '26 Nov'],
+      ['118', 'Oder River Clinic', 'Wrocław, PL', 'Approved', 'ok', 'Signed', 'ok', 4, 6, '0 / 2', 'v3.0', 'Training', '2 staff left, due 21 Dec', 'track', '', ''],
+      ['103', 'Cedar Ridge Clinical Research', 'Denver, US', 'Approved', 'ok', 'Signed', 'ok', 5, 5, '0 / 0', 'v4.0', 'Live', 'No patients on treatment', 'live', '', '17 Nov'] ];
+    const allSites = raw.map((r) => {
+      const [id, name, city, eth, ethTone, bud, budTone, tr, tot, rc, ver, status, note, kind, cta, liveOn] = r;
+      const nudged = !!st.nudged[id];
+      return { id, name, city, eth, ethTone, bud, budTone, trained: tr + ' / ' + tot, trainPct: Math.round(100 * tr / tot) + '%', rc, ver, status, note, kind, cta, liveOn,
+        verColor: ver === 'v4.0' ? '#136B5E' : '#8A4B00', statColor: kind === 'slow' ? '#A12424' : kind === 'live' ? '#136B5E' : '#1A2332',
+        rowCls: kind === 'slow' ? 'slow' : '', canNudge: kind === 'slow' && !nudged, nudged: kind === 'slow' && nudged, isLive: kind === 'live', onTrack: kind === 'track',
+        nudge: () => { this.setState({ nudged: { ...this.state.nudged, [id]: true } }); this.flash(cta === 'Draft response' ? 'Draft response sent to Medical for review' : 'Reminder sent to ' + name + ' with the missing item attached'); },
+        open: () => this.setState({ site: id }) };
+    });
+    const order = { slow: 0, track: 1, live: 2 };
+    allSites.sort((a, b) => order[a.kind] - order[b.kind] || a.id.localeCompare(b.id));
+    const sf = st.siteF;
+    const sites = allSites.filter((s) => sf === 'all' || (sf === 'slow' && s.kind === 'slow') || (sf === 'old' && s.ver === 'v3.0') || (sf === 'live' && s.kind === 'live'));
+    const fl = (list, key) => list.map(([id, label]) => ({ label, on: st[key] === id ? 'on' : '', pick: () => this.setState({ [key]: id }) }));
+
+    const ptRaw = [
+      ['115-014', 'Piedmont Valley Research', '115', 'Live', 'v3.0', 'Visit 9 · Week 20', 'Fri 18 Dec', 'Booked', 'info', 'K. Dorsey'],
+      ['102-021', 'Bayview Gastroenterology', '102', 'Live', 'v3.0', 'Visit 8 · Week 16', 'Tue 22 Dec', 'Booked', 'info', 'R. Alvarez'],
+      ['117-006', 'Silverlake IBD Center', '117', 'Live', 'v3.0', 'Visit 7 · Week 12', 'Passed 11 Dec', 'Missed at visit', 'bad', 'T. Nguyen'],
+      ['113-009', 'Prairie Gastro Partners', '113', 'Live', 'v3.0', 'Visit 10 · Week 24', 'Passed 14 Dec', 'Missed at visit', 'bad', 'S. Holt'],
+      ['106-011', 'Rheinufer Klinikum', '106', 'Live', 'v3.0', 'Visit 8 · Week 16', 'Mon 4 Jan', 'Booked', 'info', 'A. Becker'],
+      ['115-019', 'Piedmont Valley Research', '115', 'Live', 'v3.0', 'Visit 6 · Week 8', 'Wed 23 Dec', 'Booked', 'info', 'K. Dorsey'],
+      ['104-003', 'Northgate University Hospital', '104', 'Not live', 'v3.0', 'Next visit after go-live', 'Visit 9 · 29 Dec', 'Waiting on site', 'warn', 'L. Moreau'],
+      ['104-007', 'Northgate University Hospital', '104', 'Not live', 'v3.0', 'Next visit after go-live', 'Visit 6 · 6 Jan', 'Waiting on site', 'warn', 'L. Moreau'],
+      ['105-002', 'Mont-Royal IBD Clinic', '105', 'Not live', 'v3.0', 'Next visit after go-live', 'Visit 11 · 21 Dec', 'Waiting on site', 'warn', 'É. Gagnon'],
+      ['112-004', 'Baltic Coast Hospital', '112', 'Not live', 'v3.0', 'Next visit after go-live', 'Visit 7 · 30 Dec', 'Waiting on site', 'warn', 'M. Kowalska'],
+      ['101-012', 'Lakeshore Digestive Health', '101', 'Live', 'v4.0', 'Visit 8 · Week 16', 'Signed 2 Dec', 'Re-consented', 'ok', 'J. Patel'],
+      ['108-005', 'Westpark University Clinic', '108', 'Live', 'v4.0', 'Visit 9 · Week 20', 'Signed 8 Dec', 'Re-consented', 'ok', 'F. Wagner'],
+      ['111-002', 'Wisła Medical Center', '111', 'Live', 'v4.0', 'Visit 7 · Week 12', 'Signed 10 Dec', 'Re-consented', 'ok', 'P. Nowak'],
+      ['114-016', 'Saltmarsh Digestive Institute', '114', 'Live', 'v4.0', 'Visit 6 · Week 8', 'Signed 15 Dec', 'Re-consented', 'ok', 'D. Greene'] ];
+    const rank = { bad: 0, info: 1, warn: 2, ok: 3 };
+    const pts = ptRaw.map(([id, site, sid, siteState, form, visit, date, state, tone, crc]) => ({ id, site, sid, siteState, form, visit, date, state, tone, crc }))
+      .filter((p) => st.ptF === 'all' || (st.ptF === 'open' && p.tone !== 'ok') || (st.ptF === 'done' && p.tone === 'ok'))
+      .sort((a, b) => rank[a.tone] - rank[b.tone]);
+
+    const attention = [
+      { tag: 'Stuck', tone: 'bad', title: 'Mont-Royal IBD Clinic: ethics board questions open 9 days', body: 'The board asked how liver results are shared with patients. PRORSA drafted a reply from consent §6.', cta: 'View site', go: go('sites') },
+      { tag: 'Stuck', tone: 'bad', title: 'Clínica Meseta Norte has not filed its packet (day 43)', body: 'Two automatic reminders sent. Suggest escalating to the site’s monitor.', cta: 'View site', go: go('sites') },
+      { tag: 'Patients', tone: 'warn', title: '2 patients had a visit without re-consenting', body: '117-006 and 113-009 were seen on the old form. Book re-consent and file a protocol deviation.', cta: 'Re-consent list', go: go('pts') },
+      { tag: 'Review', tone: 'info', title: 'Amendment 4: your Clinical Ops sign-off is due 19 Dec', body: 'Safety has 2 open comments on the Week 6 endoscopy. Regulatory is reviewing.', cta: 'Open workspace', go: go('ws') } ];
+
+    return {
+      isOverview: st.screen === 'overview', isWs: st.screen === 'ws', isImpact: st.screen === 'impact', isDocs: st.screen === 'docs', isSites: st.screen === 'sites', isPts: st.screen === 'pts',
+      navTop: nav([['overview', 'Study overview']]),
+      navA4: nav([['ws', 'Review workspace'], ['impact', 'Impact map'], ['docs', 'Updated documents']]),
+      navA3: nav([['sites', 'Site rollout board'], ['pts', 'Re-consent list']]),
+      goWs: go('ws'), goImpact: go('impact'), goSites: go('sites'), goPts: go('pts'),
+      attention, signedCount, signTone: st.signed ? 'ok' : 'info', signed: st.signed, signedOnly: st.signed && !st.approved, approved: st.approved,
+      approveAll: () => { this.setState({ approved: true }); this.flash('All 5 functions signed. v5.0 locked and 18 ethics board packets sent.'); },
+      a4Chip: st.approved ? 'Approved today' : 'Internal review', a4Tone: st.approved ? 'ok' : 'info',
+      a4DayLabel: st.approved ? 'approved on day 12 (industry: ~260)' : 'of a 42-day target to approval', notSigned: !st.signed,
+      sign: () => { this.setState({ signed: true }); this.flash('Signed off for Clinical Ops. 3 of 5 functions done.'); },
+      sections: sections.map((s, i) => ({ ...s, cLabel: (s.comments + (st.extra[i] || []).length) + ((s.comments + (st.extra[i] || []).length) === 1 ? ' comment' : ' comments'), on: st.sec === i ? 'on' : '', pick: () => this.setState({ sec: i }) })),
+      sec, reviews, changes: chgRows, chg, docs: docRows, doc: docs[st.doc],
+      sites, slowCount: allSites.filter((s) => s.kind === 'slow').length,
+      siteFilters: fl([['all', 'All 18 sites'], ['slow', 'Flagged slow'], ['old', 'Still on v3.0'], ['live', 'Live on v4.0']], 'siteF'),
+      ptFilters: fl([['open', 'Still to do'], ['done', 'Re-consented'], ['all', 'All']], 'ptF'),
+      pts,
+      ...this.extras(st, allSites, sections, docs, go)
+    };
+  }
+  search(st, allSites, sections, docs) {
+    const q = (st.q || '').trim().toLowerCase();
+    if (q.length < 2) return { searchOpen: false, results: [], noResults: false };
+    const has = (...xs) => xs.some((x) => String(x).toLowerCase().indexOf(q) >= 0);
+    const out = [];
+    allSites.forEach((x) => { if (has(x.name, x.id, x.city)) out.push({ kind: 'Site', tone: 'info', title: x.name, sub: 'Site ' + x.id + ' · ' + x.city + ' · ' + x.status, go: () => this.setState({ screen: 'sites', siteF: 'all', site: x.id, q: '' }) }); });
+    const ptIds = ['115-014', '102-021', '117-006', '113-009', '106-011', '115-019', '104-003', '104-007', '105-002', '112-004', '101-012', '108-005', '111-002', '114-016'];
+    ptIds.forEach((id) => { if (has(id)) out.push({ kind: 'Patient', tone: 'warn', title: 'Patient ' + id, sub: 'Re-consent list · site ' + id.slice(0, 3), go: () => this.setState({ screen: 'pts', ptF: 'all', q: '' }) }); });
+    docs.forEach((d, i) => { if (has(d.name, d.meta)) out.push({ kind: 'Document', tone: 'ok', title: d.name, sub: d.ver, go: () => this.setState({ screen: 'docs', doc: i, q: '' }) }); });
+    sections.forEach((x, i) => { if (has(x.name, x.num)) out.push({ kind: 'Protocol', tone: 'mute', title: '§ ' + x.num + ' ' + x.name, sub: 'Amendment 4 review workspace', go: () => this.setState({ screen: 'ws', sec: i, q: '' }) }); });
+    return { searchOpen: true, results: out.slice(0, 8), noResults: out.length === 0 };
+  }
+  extras(st, allSites, sections, docs, go) {
+    const steps = [
+      { screen: 'overview', hl: 'a4', set: { signed: false, approved: false }, title: 'One place for every protocol change', body: 'Morgan runs a Phase 2b trial with two protocol changes in flight. Today this work lives in email, Word files and spreadsheets. In PRORSA it is one screen.', stat: '~475 days', statLabel: 'average from a change being proposed to every site using it (about 260 to approve, 215 to roll out)' },
+      { screen: 'ws', sec: 0, hl: 'draft', title: 'Everyone reviews the same structured draft', body: 'Medical, Biostatistics, Safety, Regulatory and Clinical Ops comment on the same protocol section at the same time, instead of passing a Word file from desk to desk.' },
+      { screen: 'ws', sec: 0, hl: 'reviews', left: true, set: { signed: false, approved: false }, title: 'Sign-offs run in parallel, with deadlines', body: 'Each function has an owner and a due date, so nobody waits for the previous reviewer to finish.' },
+      { screen: 'ws', sec: 0, hl: 'reviews', left: true, set: { signed: true, approved: true }, title: 'Approved on day 12', body: 'When the last function signs, PRORSA locks v5.0, generates the final documents and sends every site its ethics board packet the same day.', stat: 'Day 12 vs ~260', statLabel: 'days from proposed change to internal approval, PRORSA vs industry average' },
+      { screen: 'impact', chg: 0, hl: 'matrix', title: 'The knock-on effects are found automatically', body: 'The protocol is structured (the new ICH M11 standard), so PRORSA compares v4.0 and v5.0 field by field and maps every change to what it touches.', stat: '27', statLabel: 'downstream items found on day one instead of months later' },
+      { screen: 'impact', chg: 2, hl: 'detail', title: 'Nothing gets missed', body: 'The new 25 mg dose step needs a new drug kit, a change to the randomization system and pharmacist training. Each item gets an owner and a status.' },
+      { screen: 'docs', doc: 0, hl: 'doc', left: true, title: 'Updated documents are drafted for you', body: 'The consent form, visit schedule, data form spec and site budgets are redrafted from the change. Owners review a redline instead of starting from a blank page.' },
+      { screen: 'docs', doc: 5, hl: 'doc', left: true, title: 'Ethics board packets went out on approval day', body: 'All 18 site packets were built while the review was still running, so they went out the day v5.0 was approved instead of weeks later.' },
+      { screen: 'sites', siteF: 'all', hl: 'sites', title: 'Every site on one board', body: 'Ethics board, budget, training and re-consent status for all 18 sites. Click any site to see its full timeline.', stat: '7 of 18', statLabel: 'sites still on the old protocol, and you can see exactly why' },
+      { screen: 'sites', siteF: 'slow', hl: 'sites', title: 'Slow sites are chased automatically', body: 'Sites behind pace are flagged, and PRORSA sends the reminder with the missing document attached. Try Chase budget.' },
+      { screen: 'pts', ptF: 'open', hl: 'pts', title: 'No patient slips through', body: 'Every patient who must re-consent, and the visit it is due by. Two patients seen on the old form are caught today, not at the next audit.' },
+      { screen: 'overview', hl: 'a3', title: 'The result: months, not years', body: 'Amendment 3 reached its first 11 sites in a median of 31 days. That is the gap PRORSA closes for clinical operations teams.', stat: '31 vs ~215', statLabel: 'days to get sites onto the new version, PRORSA vs industry average' } ];
+    const goStep = (i) => {
+      if (i < 0 || i >= steps.length) { this.setState({ tour: -1 }); return; }
+      const x = steps[i]; const patch = { tour: i, site: null, screen: x.screen, bell: false, q: '' };
+      ['sec', 'chg', 'doc', 'siteF', 'ptF'].forEach((k) => { if (x[k] !== undefined) patch[k] = x[k]; });
+      if (x.set) Object.assign(patch, x.set);
+      this.setState(patch);
+    };
+    const cur = st.tour >= 0 ? steps[st.tour] : null;
+    const hl = {}; ['a4', 'a3', 'attn', 'sections', 'draft', 'reviews', 'matrix', 'detail', 'doc', 'sites', 'pts'].forEach((k) => { hl[k] = cur && cur.hl === k ? 'spot' : ''; });
+    const life = (at, labels) => labels.map((label, i) => ({ label, bar: i < at ? '#2BB5A0' : i === at ? '#4A90E2' : '#E8EEF4', fg: i === at ? '#1E4D8C' : i < at ? '#136B5E' : '#5A6A7A', w: i === at ? 700 : 500 }));
+    const L = ['Draft', 'Internal review', 'Filed', 'Ethics boards', 'Sites live'];
+    // site drawer
+    const people = { '101': ['Dr. R. Okonkwo', 'J. Patel'], '102': ['Dr. M. Castillo', 'R. Alvarez'], '103': ['Dr. E. Lund', 'B. Carter'], '104': ['Dr. S. Tremblay', 'L. Moreau'], '105': ['Dr. A. Fortin', 'É. Gagnon'], '106': ['Prof. K. Hartmann', 'A. Becker'], '107': ['Dr. J. Vogel', 'S. Richter'], '108': ['Prof. H. Brandl', 'F. Wagner'], '109': ['Dr. N. Puig', 'C. Serra'], '110': ['Dr. P. Gómez', 'I. Herrero'], '111': ['Dr. T. Zieliński', 'P. Nowak'], '112': ['Dr. K. Lewandowski', 'M. Kowalska'], '113': ['Dr. G. Hansen', 'S. Holt'], '114': ['Dr. L. Pinckney', 'D. Greene'], '115': ['Dr. W. Ashby', 'K. Dorsey'], '116': ['Dr. R. Baca', 'M. Ortiz'], '117': ['Dr. H. Sato', 'T. Nguyen'], '118': ['Dr. B. Wójcik', 'A. Mazur'] };
+    const logs = { '104': [['9 Dec', 'Budget amendment sent to the site contracts office'], ['14 Dec', 'Automatic reminder: budget unsigned for 21 days']], '105': [['8 Dec', 'Ethics board questions received and logged'], ['15 Dec', 'PRORSA drafted a reply from consent §6, waiting on Medical']], '110': [['18 Nov', 'Reminder 1: ethics packet not filed'], ['2 Dec', 'Reminder 2, copied to the site monitor']], '112': [['10 Dec', 'Training links sent to 5 staff'], ['15 Dec', 'Reminder to 3 staff with overdue training']] };
+    let site = null;
+    const s0 = allSites.find((x) => x.id === st.site);
+    if (s0) {
+      const n = parseInt(s0.id, 10); const day = (k) => { const d = new Date(2026, 10, 4 + k); return d.getDate() + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getMonth()]; };
+      const sub = 3 + (n % 4), appr = sub + 12 + (n % 7);
+      const DONE = ['#2BB5A0', '#2BB5A0', '#1A2332'], CUR = ['#fff', '#4A90E2', '#1E4D8C'], BAD = ['#fff', '#C2410C', '#A12424'], TODO = ['#fff', '#DCE4EE', '#5A6A7A'];
+      const mk = (label, k, meta) => ({ label, meta, fill: k[0], ring: k[1], fg: k[2] });
+      const e = s0.eth, live = s0.kind === 'live';
+      const [tr, tot] = s0.trained.split(' / ').map(Number);
+      const rcDone = parseInt(s0.rc, 10) > 0;
+      const steps2 = [mk('Packet sent to site', DONE, '4 Nov · opened by coordinator same day')];
+      steps2.push(e === 'Not submitted' ? mk('Ethics board submission', BAD, 'Not filed after 43 days') : mk('Ethics board submission', DONE, day(sub)));
+      steps2.push(e === 'Approved' ? mk('Ethics board approval', DONE, day(appr)) : e === 'Questions' ? mk('Ethics board approval', BAD, 'Board sent questions 8 Dec') : e === 'Submitted' ? mk('Ethics board approval', CUR, 'Meeting scheduled 22 Dec') : mk('Ethics board approval', TODO, 'Waiting on submission'));
+      steps2.push(s0.bud === 'Signed' ? mk('Budget amendment signed', DONE, e === 'Approved' ? day(appr + 3) : 'Signed early') : s0.bud === 'Not started' ? mk('Budget amendment signed', TODO, 'Not started') : mk('Budget amendment signed', BAD, 'With site contracts office for 21 days'));
+      steps2.push(tr === tot ? mk('Staff trained on v4.0', DONE, tot + ' of ' + tot + ' staff, quiz passed') : mk('Staff trained on v4.0', tr > 0 ? CUR : TODO, tr + ' of ' + tot + ' staff done'));
+      steps2.push(live ? mk('Site activated on v4.0', DONE, s0.liveOn + ' · data system and drug supply switched') : mk('Site activated on v4.0', TODO, 'Still running v3.0'));
+      steps2.push(s0.rc === '0 / 0' ? mk('Patients re-consented', DONE, 'No patients on treatment') : rcDone && s0.rc.split(' / ')[0] === s0.rc.split(' / ')[1] ? mk('Patients re-consented', DONE, s0.rc + ' patients') : mk('Patients re-consented', live ? CUR : TODO, s0.rc + ' patients'));
+      let log = (logs[s0.id] || [['4 Nov', 'Packet delivered and opened by coordinator']].concat(live ? [[s0.liveOn, 'Site activated on v4.0']] : [])).map(([when, text]) => ({ when, text }));
+      if (st.nudged[s0.id]) log = [{ when: 'Just now', text: 'Reminder sent by Morgan Ellis' }].concat(log);
+      site = { ...s0, pi: (people[s0.id] || ['', ''])[0], crc: (people[s0.id] || ['', ''])[1], steps: steps2, log, verTone: s0.ver === 'v4.0' ? 'ok' : 'warn' };
+    }
+    const activity = (st.approved ? [{ text: 'Amendment 4 approved. 18 ethics board packets sent to sites', when: 'Just now', who: 'PRORSA', dot: '#2BB5A0' }] : []).concat([
+      { text: 'Reminder 3 sent to Clínica Meseta Norte: ethics packet still not filed', when: '12 min ago', who: 'PRORSA', dot: '#C2410C' },
+      { text: 'Oder River Clinic: 2 more staff finished v4.0 training', when: '40 min ago', who: 'Training', dot: '#2BB5A0' },
+      { text: 'Dr. Priya Raman accepted the drafted consent §4 for Amendment 4', when: '1 h ago', who: 'Medical', dot: '#4A90E2' },
+      { text: 'Elbtal Gastro Research: ethics board confirmed the 22 Dec meeting', when: '3 h ago', who: 'Site', dot: '#4A90E2' },
+      { text: 'Patient 114-016 re-consented on form v4.0', when: '2 days ago', who: 'Saltmarsh Digestive', dot: '#2BB5A0' },
+      { text: 'Tomás Lindqvist signed off Amendment 4 for Biostatistics', when: '2 days ago', who: 'Biostatistics', dot: '#2BB5A0' } ]);
+    return {
+      tourOn: !!cur, stepTotal: steps.length, showCta: !!(cur && st.tour === steps.length - 1 && this.props.ctaHref), ctaHref: this.props.ctaHref || '', tourPos: cur && cur.left ? 'left: 24px' : 'right: 24px',
+      step: cur ? { n: st.tour + 1, title: cur.title, body: cur.body, hasStat: !!cur.stat, stat: cur.stat || '', statLabel: cur.statLabel || '', next: st.tour === steps.length - 1 ? 'Finish' : 'Next' } : { n: 0, title: '', body: '', hasStat: false, stat: '', statLabel: '', next: '' },
+      stepDots: steps.map((x, i) => ({ c: i <= st.tour ? '#2BB5A0' : '#3A4A63' })),
+      startTour: () => goStep(0), tourNext: () => goStep(st.tour + 1), tourBack: () => goStep(Math.max(0, st.tour - 1)), endTour: () => this.setState({ tour: -1 }),
+      hl, a4Steps: life(st.approved ? 3 : 1, L), a3Steps: life(4, L), activity,
+      goOverview: go('overview'),
+      siteOpen: !!site, site: site || { id: '', name: '', city: '', pi: '', crc: '', steps: [], log: [], ver: '', rc: '', verTone: 'mute', canNudge: false, cta: '' }, closeSite: () => this.setState({ site: null }),
+      toastOn: !!st.toast, toast: st.toast,
+      q: st.q, onQ: (e) => this.setState({ q: e.target.value, bell: false }),
+      toggleBell: () => this.setState({ bell: !this.state.bell }), bellOpen: st.bell,
+      ...this.search(st, allSites, sections, docs),
+      draftText: st.draft, onDraft: (e) => this.setState({ draft: e.target.value }),
+      postComment: () => { const t = (this.state.draft || '').trim(); if (!t) return; const ex = { ...this.state.extra }; ex[st.sec] = (ex[st.sec] || []).concat([{ ini: 'ME', who: 'Morgan Ellis', role: 'Clinical Ops', when: 'just now', text: t }]); this.setState({ extra: ex, draft: '' }); this.flash('Comment posted. Reviewers on this section were notified.'); },
+      dl: () => this.flash('Exported ' + docs[st.doc].name + ' as Word with tracked changes'),
+      sendDoc: () => this.flash(docs[st.doc].name + ' sent to ' + docs[st.doc].owner + ' for review')
+    };
+  }
+}
+</script>
+</body>
+</html>
