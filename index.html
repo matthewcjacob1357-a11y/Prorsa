@@ -129,7 +129,7 @@ td:first-child{font-weight:800;width:24%}
 .money{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:32px}
 @media(max-width:700px){.money{grid-template-columns:minmax(0,1fr)}}
 .big{border:3px solid var(--ln);padding:24px;background:var(--pa)}
-.big strong{display:block;font-size:clamp(40px,6vw,72px);font-weight:900;line-height:1;letter-spacing:-.03em;color:var(--bl)}
+.big strong{display:block;font-size:clamp(36px,4.6vw,60px);white-space:nowrap;font-weight:900;line-height:1;letter-spacing:-.03em;color:var(--bl)}
 .est{display:inline-block;margin-top:12px;background:var(--rd);color:#1A2332;font-weight:800;font-size:13px;padding:3px 8px}
 ul.risk{margin:24px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border:3px solid var(--ln);background:var(--pa)}
 ul.risk li{padding:16px 18px;border-bottom:2px solid var(--ln)}
@@ -291,6 +291,17 @@ nav a.on{text-decoration:underline;text-decoration-color:var(--rd);text-decorati
 .calc .out div.big2 strong{color:var(--ink);font-size:clamp(44px,6vw,76px)}
 .calc .out p{grid-column:1/-1;font-size:13px;color:var(--mu);padding-top:14px}
 @media(max-width:560px){.trk .a{font-size:0}.trk .a::after{content:'Sign-off';font-size:10px}}
+.road{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:3px solid var(--ln);background:var(--pa)}
+.road li{padding:20px;border-right:3px solid var(--ln);display:flex;flex-direction:column;gap:8px;position:relative}
+.road li:last-child{border-right:0}
+.road small{align-self:flex-start;font-weight:800;font-size:13px;padding:2px 8px;border:2px solid var(--ln)}
+.road li.now{background:var(--pr);color:#fff}
+.road li.now small{background:var(--rd);color:#1A2332;border-color:var(--rd)}
+.road li.now span{color:#d3e1f2}
+.road b{font-size:19px}
+.road span{color:var(--mu)}
+@media(max-width:800px){.road{grid-template-columns:minmax(0,1fr)}.road li{border-right:0;border-bottom:3px solid var(--ln)}.road li:last-child{border-bottom:0}}
+@media print{nav,.skip,.ctl,.demo,#interest form,.calc .in{display:none!important}.band{padding-block:20px;break-inside:avoid-page}*{animation:none!important;transition:none!important;box-shadow:none!important}.js .rv{transform:none!important}a.src{color:#1E4D8C}}
 /* sources */
 ol.srcs{margin:20px 0 0;padding-left:22px;display:grid;gap:10px;max-width:90ch}
 ol.srcs a{color:var(--bl)}
@@ -514,7 +525,12 @@ footer b{color:var(--ink);font-size:20px;font-weight:900}
    <li>CROs are slow to share rollout data.</li>
    <li>Pharma security reviews lengthen sales cycles (9 to 18 months for big pharma).</li>
   </ul>
-  <p class="sub" style="margin-top:20px"><b style="color:var(--ink)">Where we are:</b> early, and validating. We're interviewing clinical operations leads at mid-size biotechs about how they track amendment rollouts today, and how much of the 260 days each step takes.</p>
+  <h3 style="margin-top:44px">Where we are</h3>
+  <ol class="road rv">
+   <li class="now"><small>Now</small><b>Validate the problem</b><span>Interviewing 8 to 10 clinical operations leads at mid-size biotechs about how they track amendments today, and where the 260 days go.</span></li>
+   <li><small>Next</small><b>Design partners</b><span>Build the first version with a few sponsors: version compare, impact map, site board, re-consent list and nudges.</span></li>
+   <li><small>Then</small><b>Approval workflow</b><span>Add parallel review and automatic redrafting of downstream documents, built on ICH M11 structured protocols.</span></li>
+  </ol>
  </div>
 </section>
 
