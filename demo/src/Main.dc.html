@@ -60,7 +60,7 @@ a{color:#1E4D8C}a:hover{color:#163A6A}
     <div style="width: 34px; height: 34px; border-radius: 50%; background: #E3EDFA; color: #1E4D8C; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px">ME</div>
     <div><div style="font-size: 13px; font-weight: 600">Morgan Ellis</div><div style="font-size: 12px; color: #C9D6E6">Study manager, Clinical Ops</div></div>
   </div>
-  <div class="who" style="font-size: 11px; color: #B8C8DD; padding: 0 8px; line-height: 1.5">Product demo. Sponsor, study, sites and patients are fictional.</div>
+  <div class="who" style="font-size: 11px; color: #B8C8DD; padding: 0 8px; line-height: 1.5">Product demo. Sponsor, study, sites and patients are fictional. <button type="button" onClick="{{resetDemo}}" style="border: 0; background: none; color: #fff; font: 600 11px Archivo, sans-serif; text-decoration: underline; cursor: pointer; padding: 4px 0">Reset demo</button></div>
 </aside>
 
 <main style="flex: 999 1 560px; min-width: 0; padding: 24px 32px 48px; box-sizing: border-box">
@@ -606,6 +606,7 @@ class Component extends DCLogic {
       navA4: nav([['ws', 'Review workspace'], ['impact', 'Impact map'], ['docs', 'Updated documents']]),
       navA3: nav([['sites', 'Site rollout board'], ['pts', 'Re-consent list']]),
       goWs: go('ws'), goImpact: go('impact'), goSites: go('sites'), goPts: go('pts'),
+      resetDemo: () => { this.setState({ approved: false, screen: 'overview', sec: 0, chg: 0, doc: 0, siteF: 'all', ptF: 'open', signed: false, nudged: {}, tour: -1, draft: '', extra: {}, site: null, q: '', bell: false, booked: {} }); this.flash('Demo reset to its starting state'); },
       attention, attnCount: attention.length, signedCount, signTone: st.signed ? 'ok' : 'info', signed: st.signed, signedOnly: st.signed && !st.approved, approved: st.approved,
       approveAll: () => { this.setState({ approved: true }); this.flash('All 5 functions signed. v5.0 locked and 18 ethics board packets sent.'); },
       a4Chip: st.approved ? 'Approved today' : 'Internal review', a4Tone: st.approved ? 'ok' : 'info',
