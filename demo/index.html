@@ -438,7 +438,7 @@ a{color:#1E4D8C}a:hover{color:#163A6A}
 </sc-if>
 
 <sc-if value="{{tourOn}}" hint-placeholder-val="{{ false }}">
-<div class="pop" role="dialog" aria-label="Guided demo" style="position: fixed; right: 24px; bottom: 24px; width: 400px; max-width: calc(100% - 32px); box-sizing: border-box; background: #1A2332; color: #fff; border-radius: 16px; padding: 22px; z-index: 50; box-shadow: 0 20px 50px rgba(26,35,50,.35); display: flex; flex-direction: column; gap: 12px">
+<div class="pop" role="dialog" aria-label="Guided demo" style="position: fixed; {{tourPos}}; bottom: 24px; width: 400px; max-width: calc(100% - 32px); box-sizing: border-box; background: #1A2332; color: #fff; border-radius: 16px; padding: 22px; z-index: 50; box-shadow: 0 20px 50px rgba(26,35,50,.35); display: flex; flex-direction: column; gap: 12px">
   <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><span style="font-size: 12px; font-weight: 600; letter-spacing: .06em; color: #7FD9CA">GUIDED DEMO · {{step.n}} OF {{stepTotal}}</span><button type="button" onClick="{{endTour}}" style="border: 0; background: transparent; color: #C9D6E6; font: 600 13px Archivo, sans-serif; cursor: pointer; padding: 8px">Exit</button></div>
   <div style="font-size: 20px; font-weight: 800; line-height: 1.25">{{step.title}}</div>
   <div style="font-size: 14px; line-height: 1.6; color: #D5DEEA">{{step.body}}</div>
@@ -741,13 +741,14 @@ class Component extends DCLogic {
   }
   extras(st, allSites, sections, docs, go) {
     const steps = [
-      { screen: 'overview', hl: 'a4', title: 'One place for every protocol change', body: 'Morgan runs a Phase 2b trial with two protocol changes in flight. Today this work lives in email, Word files and spreadsheets. In PRORSA it is one screen.', stat: '~475 days', statLabel: 'average from a change being proposed to every site using it (about 260 to approve, 215 to roll out)' },
+      { screen: 'overview', hl: 'a4', set: { signed: false, approved: false }, title: 'One place for every protocol change', body: 'Morgan runs a Phase 2b trial with two protocol changes in flight. Today this work lives in email, Word files and spreadsheets. In PRORSA it is one screen.', stat: '~475 days', statLabel: 'average from a change being proposed to every site using it (about 260 to approve, 215 to roll out)' },
       { screen: 'ws', sec: 0, hl: 'draft', title: 'Everyone reviews the same structured draft', body: 'Medical, Biostatistics, Safety, Regulatory and Clinical Ops comment on the same protocol section at the same time, instead of passing a Word file from desk to desk.' },
-      { screen: 'ws', sec: 0, hl: 'reviews', title: 'Sign-offs run in parallel, with deadlines', body: 'Each function has an owner and a due date, so nobody waits for the previous reviewer. Try signing off for Clinical Ops.', stat: 'Day 12', statLabel: 'of a 42-day target. The industry average is about 260 days.' },
+      { screen: 'ws', sec: 0, hl: 'reviews', left: true, set: { signed: false, approved: false }, title: 'Sign-offs run in parallel, with deadlines', body: 'Each function has an owner and a due date, so nobody waits for the previous reviewer to finish.' },
+      { screen: 'ws', sec: 0, hl: 'reviews', left: true, set: { signed: true, approved: true }, title: 'Approved on day 12', body: 'When the last function signs, PRORSA locks v5.0, generates the final documents and sends every site its ethics board packet the same day.', stat: 'Day 12 vs ~260', statLabel: 'days from proposed change to internal approval, PRORSA vs industry average' },
       { screen: 'impact', chg: 0, hl: 'matrix', title: 'The knock-on effects are found automatically', body: 'The protocol is structured (the new ICH M11 standard), so PRORSA compares v4.0 and v5.0 field by field and maps every change to what it touches.', stat: '27', statLabel: 'downstream items found on day one instead of months later' },
       { screen: 'impact', chg: 2, hl: 'detail', title: 'Nothing gets missed', body: 'The new 25 mg dose step needs a new drug kit, a change to the randomization system and pharmacist training. Each item gets an owner and a status.' },
-      { screen: 'docs', doc: 0, hl: 'doc', title: 'Updated documents are drafted for you', body: 'The consent form, visit schedule, data form spec and site budgets are redrafted from the change. Owners review a redline instead of starting from a blank page.' },
-      { screen: 'docs', doc: 5, hl: 'doc', title: 'Ethics board packets are ready on approval day', body: 'All 18 site packets are built and held. The moment the last sign-off lands, they go out, instead of weeks later.' },
+      { screen: 'docs', doc: 0, hl: 'doc', left: true, title: 'Updated documents are drafted for you', body: 'The consent form, visit schedule, data form spec and site budgets are redrafted from the change. Owners review a redline instead of starting from a blank page.' },
+      { screen: 'docs', doc: 5, hl: 'doc', left: true, title: 'Ethics board packets went out on approval day', body: 'All 18 site packets were built while the review was still running, so they went out the day v5.0 was approved instead of weeks later.' },
       { screen: 'sites', siteF: 'all', hl: 'sites', title: 'Every site on one board', body: 'Ethics board, budget, training and re-consent status for all 18 sites. Click any site to see its full timeline.', stat: '7 of 18', statLabel: 'sites still on the old protocol, and you can see exactly why' },
       { screen: 'sites', siteF: 'slow', hl: 'sites', title: 'Slow sites are chased automatically', body: 'Sites behind pace are flagged, and PRORSA sends the reminder with the missing document attached. Try Chase budget.' },
       { screen: 'pts', ptF: 'open', hl: 'pts', title: 'No patient slips through', body: 'Every patient who must re-consent, and the visit it is due by. Two patients seen on the old form are caught today, not at the next audit.' },
@@ -756,6 +757,7 @@ class Component extends DCLogic {
       if (i < 0 || i >= steps.length) { this.setState({ tour: -1 }); return; }
       const x = steps[i]; const patch = { tour: i, site: null, screen: x.screen, bell: false, q: '' };
       ['sec', 'chg', 'doc', 'siteF', 'ptF'].forEach((k) => { if (x[k] !== undefined) patch[k] = x[k]; });
+      if (x.set) Object.assign(patch, x.set);
       this.setState(patch);
     };
     const cur = st.tour >= 0 ? steps[st.tour] : null;
@@ -794,7 +796,7 @@ class Component extends DCLogic {
       { text: 'Patient 114-016 re-consented on form v4.0', when: '2 days ago', who: 'Saltmarsh Digestive', dot: '#2BB5A0' },
       { text: 'Tomás Lindqvist signed off Amendment 4 for Biostatistics', when: '2 days ago', who: 'Biostatistics', dot: '#2BB5A0' } ]);
     return {
-      tourOn: !!cur, stepTotal: steps.length,
+      tourOn: !!cur, stepTotal: steps.length, tourPos: cur && cur.left ? 'left: 24px' : 'right: 24px',
       step: cur ? { n: st.tour + 1, title: cur.title, body: cur.body, hasStat: !!cur.stat, stat: cur.stat || '', statLabel: cur.statLabel || '', next: st.tour === steps.length - 1 ? 'Finish' : 'Next' } : { n: 0, title: '', body: '', hasStat: false, stat: '', statLabel: '', next: '' },
       stepDots: steps.map((x, i) => ({ c: i <= st.tour ? '#2BB5A0' : '#3A4A63' })),
       startTour: () => goStep(0), tourNext: () => goStep(st.tour + 1), tourBack: () => goStep(Math.max(0, st.tour - 1)), endTour: () => this.setState({ tour: -1 }),
