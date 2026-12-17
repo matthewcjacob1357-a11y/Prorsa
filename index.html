@@ -69,7 +69,7 @@ nav .cta{background:var(--rd);color:#1A2332;padding:8px 14px;font-weight:700}
 .grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;padding:14px}
 .s{aspect-ratio:1;border:2px solid var(--ln);display:flex;flex-direction:column;justify-content:space-between;padding:4px;font:600 11px/1 "IBM Plex Mono",monospace;background:var(--old);transition:background .4s}
 .s i{font-style:normal;font-size:13px}
-.s.n{background:var(--sb);color:#fff;border-color:var(--pr)}
+.s.n{background:var(--sb);color:#1A2332;border-color:var(--pr)}
 .s.l{background:repeating-linear-gradient(135deg,var(--old) 0 4px,var(--rd) 4px 6px)}
 @media(max-width:480px){.s{font-size:9px}.s i{font-size:11px}}
 .tl{padding:0 14px 14px}
@@ -176,7 +176,7 @@ form .btn.p{background:var(--rd);color:#1A2332;border-color:var(--rd)}
 .seq i{font-style:normal;font-size:12px;font-weight:700;border:2px solid var(--ln);padding:2px 6px;background:var(--pa)}
 .seq i+i::before{content:"→ ";color:var(--mu)}
 .par{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:6px}
-.par i{font-style:normal;font-size:12px;font-weight:700;text-align:center;border:2px solid var(--pr);background:var(--sb);color:#fff;padding:3px 2px;overflow:hidden;text-overflow:ellipsis}
+.par i{font-style:normal;font-size:12px;font-weight:700;text-align:center;border:2px solid var(--pr);background:var(--sb);color:#1A2332;padding:3px 2px;overflow:hidden;text-overflow:ellipsis}
 .fan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .fan .nd{font-size:13px;text-align:center;padding:8px 4px}
 .fan .nd.bad::before{display:table;margin:0 0 4px}
@@ -274,6 +274,7 @@ nav a.on{text-decoration:underline;text-decoration-color:var(--rd);text-decorati
 .faq details[open] summary::after{transform:rotate(45deg)}
 .faq details[open] summary{background:light-dark(#dbe5ef,#223047)}
 .faq p{padding:0 20px 18px;max-width:75ch}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* sources */
 ol.srcs{margin:20px 0 0;padding-left:22px;display:grid;gap:10px;max-width:90ch}
 ol.srcs a{color:var(--bl)}
@@ -580,7 +581,7 @@ document.querySelectorAll('.par i').forEach((n,i)=>n.style.setProperty('--k',i))
 if(!rm&&'IntersectionObserver' in window){
  document.documentElement.classList.add('js');
  const cnt=el=>{el.querySelectorAll('.dg span').forEach(c=>c.style.transform='translateY(-'+c.dataset.d+'em)')};
- document.querySelectorAll('.stats strong').forEach((el,n)=>{const t=el.textContent;el.setAttribute('aria-label',t);el.dataset.v=1;let k=0;el.innerHTML=[...t].map(ch=>/\d/.test(ch)?`<span class="dg" aria-hidden="true"><span data-d="${+ch+10}" style="transition-delay:${(n*.12+(k++)*.09).toFixed(2)}s">${Array.from({length:20},(_,x)=>`<i>${x%10}</i>`).join('')}</span></span>`:`<span aria-hidden="true">${ch}</span>`).join('')});
+ document.querySelectorAll('.stats strong').forEach((el,n)=>{const t=el.textContent;el.dataset.v=1;let k=0;el.innerHTML='<span class="sr">'+t+'</span>'+[...t].map(ch=>/\d/.test(ch)?`<span class="dg" aria-hidden="true"><span data-d="${+ch+10}" style="transition-delay:${(n*.12+(k++)*.09).toFixed(2)}s">${Array.from({length:20},(_,x)=>`<i>${x%10}</i>`).join('')}</span></span>`:`<span aria-hidden="true">${ch}</span>`).join('')});
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');e.target.querySelectorAll('strong[data-v]').forEach(cnt);io.unobserve(e.target)}),{threshold:.15});
  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 }
