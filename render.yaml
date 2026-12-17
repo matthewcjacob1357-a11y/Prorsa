@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: prorsa
+    runtime: static
+    buildCommand: echo "static site, no build"
+    staticPublishPath: ./
+    headers:
+      - path: /*
+        name: X-Frame-Options
+        value: SAMEORIGIN
