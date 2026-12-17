@@ -254,6 +254,15 @@ footer a{color:var(--ink)}
 .sum strong{font-size:clamp(48px,7vw,88px);font-weight:900;line-height:1;color:var(--pr);letter-spacing:-.03em;border-top:3px solid var(--ln);padding-top:16px}
 .sum span{font-weight:700;max-width:30ch}
 @media(max-width:560px){.s{aspect-ratio:1.6}}
+nav a.on{text-decoration:underline;text-decoration-color:var(--rd);text-decoration-thickness:3px;text-underline-offset:6px}
+@media(max-width:700px){nav{gap:16px}nav b{margin-right:8px}nav a{font-size:14px}}
+.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:28px;border:3px solid #fff}
+.roles>div{padding:20px;border-right:3px solid #fff;display:flex;flex-direction:column;gap:8px}
+.roles>div:last-child{border-right:0}
+.roles small{align-self:flex-start;background:var(--rd);color:#1A2332;font-weight:800;font-size:13px;padding:2px 8px}
+.roles p{color:#d3e1f2}
+@media(max-width:800px){.roles{grid-template-columns:minmax(0,1fr)}.roles>div{border-right:0;border-bottom:3px solid #fff}.roles>div:last-child{border-bottom:0}}
+.top{font-weight:700}
 /* sources */
 ol.srcs{margin:20px 0 0;padding-left:22px;display:grid;gap:10px;max-width:90ch}
 ol.srcs a{color:var(--bl)}
@@ -266,10 +275,10 @@ footer b{color:var(--ink);font-size:20px;font-weight:900}
 <a class="skip" href="#problem">Skip to content</a>
 <nav aria-label="Sections">
   <b>PRORSA</b>
-  <a href="#problem" class="hide">Problem</a>
+  <a href="#problem">Problem</a><a href="#compare">Today vs PRORSA</a>
   <a href="#product">Product</a>
-  <a href="#market" class="hide">Market</a>
-  <a href="#now" class="hide">Why now</a>
+  <a href="#now">Why now</a>
+  <a href="#market">Market</a>
   <a href="#interest" class="cta">Register interest</a>
 </nav>
 
@@ -409,7 +418,12 @@ footer b{color:var(--ink);font-size:20px;font-weight:900}
     <div class="mn"><strong style="font-size:13px">Sites ready for v4</strong><div class="rw"><span>S-101</span><u style="--p:92%"></u><em>92%</em></div><div class="rw"><span>S-104</span><u style="--p:100%"></u><em>100%</em></div><div class="rw"><span>S-110</span><u style="--p:64%"></u><em>64%</em></div><div class="rw"><span>S-116</span><u style="--p:35%"></u><em>35%</em></div><div class="rw"><span>S-122</span><u style="--p:80%"></u><em>80%</em></div><div class="rw"><span>S-125</span><u style="--p:18%"></u><em>18%</em></div></div></div>
    </div>
   </a>
-  <p class="sub" style="margin-top:22px">Built for the head of clinical operations who buys it and the study managers who use it every day. We're starting with mid-size biotechs running 5 to 30 trials, where the pain is sharpest and buying is fastest.</p>
+  <div class="roles rv">
+   <div><small>Buys it</small><h3>Head of clinical operations</h3><p>Gets one view of every amendment across the portfolio, and fewer months lost to each one.</p></div>
+   <div><small>Uses it daily</small><h3>Study managers</h3><p>Run reviews, see which sites are stuck and why, and stop chasing status by email.</p></div>
+   <div><small>Feels the difference</small><h3>Trial sites</h3><p>Receive complete packets on day one, clear re-consent lists and fewer back-and-forth requests.</p></div>
+  </div>
+  <p class="sub" style="margin-top:22px">We're starting with mid-size biotechs running 5 to 30 trials, where the pain is sharpest and buying is fastest. Large pharma follows, with longer sales cycles.</p>
  </div>
 </section>
 
@@ -492,7 +506,7 @@ footer b{color:var(--ink);font-size:20px;font-weight:900}
 <footer>
  <div class="fr"><b>PRORSA</b><span>Protocol amendments, from draft to every site.</span></div>
  <div class="fr"><nav class="fl" aria-label="Footer"><a href="#problem">Problem</a><a href="#compare">Today vs PRORSA</a><a href="#product">Product</a><a href="#market">Market</a><a href="#sources">Sources</a><a href="#interest">Register interest</a></nav><a href="mailto:matthewcjacob@icloud.com">matthewcjacob@icloud.com</a></div>
- <span>© 2026 PRORSA. Statistics link to their sources; estimates are marked.</span>
+ <div class="fr"><span>© 2026 PRORSA. Statistics link to their sources; estimates are marked.</span><a class="top" href="#">Back to top ↑</a></div>
 </footer>
 
 <script>
@@ -553,6 +567,13 @@ if(!rm&&'IntersectionObserver' in window){
 {
 const d=document.getElementById('demo');
 if(d&&location.protocol.startsWith('http'))fetch('demo/',{method:'HEAD'}).then(r=>{if(r.ok){d.href='demo/';d.removeAttribute('target');d.removeAttribute('rel')}}).catch(()=>{});
+}
+</script>
+<script>
+{
+const links=[...document.querySelectorAll('nav[aria-label=Sections] a[href^="#"]')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+if('IntersectionObserver' in window){const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id&&!a.classList.contains('cta')))}}),{rootMargin:'-45% 0px -50% 0px'});secs.forEach(x=>spy.observe(x))}
 }
 </script>
 </body>
