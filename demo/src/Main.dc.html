@@ -79,7 +79,7 @@ a{color:#1E4D8C}a:hover{color:#163A6A}
     </div>
     <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
       <span class="chip mute">Thu 17 Dec 2026</span>
-      <div style="position: relative"><button type="button" aria-label="Notifications, 4 new" onClick="{{toggleBell}}" style="position: relative; width: 40px; height: 40px; border-radius: 10px; border: 1px solid #DCE4EE; background: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4.5 13V8a4.5 4.5 0 0 1 9 0v5l1.5 1.5h-12z M7.5 16h3" fill="none" stroke="#1A2332" stroke-width="1.5" stroke-linejoin="round"></path></svg><span style="position: absolute; top: -5px; right: -5px; background: #C2410C; color: #fff; font: 700 11px/18px Archivo, sans-serif; min-width: 18px; height: 18px; border-radius: 9px; text-align: center">4</span></button>
+      <div style="position: relative"><button type="button" aria-label="Notifications, {{attnCount}} new" onClick="{{toggleBell}}" style="position: relative; width: 40px; height: 40px; border-radius: 10px; border: 1px solid #DCE4EE; background: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4.5 13V8a4.5 4.5 0 0 1 9 0v5l1.5 1.5h-12z M7.5 16h3" fill="none" stroke="#1A2332" stroke-width="1.5" stroke-linejoin="round"></path></svg><span style="position: absolute; top: -5px; right: -5px; background: #C2410C; color: #fff; font: 700 11px/18px Archivo, sans-serif; min-width: 18px; height: 18px; border-radius: 9px; text-align: center">{{attnCount}}</span></button>
       <sc-if value="{{bellOpen}}" hint-placeholder-val="{{ false }}">
       <div class="pop" style="position: absolute; top: 48px; right: 0; width: 360px; max-width: calc(100vw - 32px); background: #fff; border: 1px solid #DCE4EE; border-radius: 12px; box-shadow: 0 14px 40px rgba(26,35,50,.16); z-index: 30; padding: 8px">
         <div style="font-size: 12px; font-weight: 600; color: #5A6A7A; padding: 6px 8px">NOTIFICATIONS</div>
@@ -592,11 +592,13 @@ class Component extends DCLogic {
       .filter((p) => st.ptF === 'all' || (st.ptF === 'open' && p.tone !== 'ok') || (st.ptF === 'done' && p.tone === 'ok'))
       .sort((a, b) => rank[a.tone] - rank[b.tone]);
 
+    const bk = st.booked || {}; const missedIds = ['117-006', '113-009'].filter((x) => !bk[x]);
+    const openSite = (id) => () => this.setState({ screen: 'sites', siteF: 'all', site: id, bell: false, q: '' });
     const attention = [
-      { tag: 'Stuck', tone: 'bad', title: 'Mont-Royal IBD Clinic: ethics board questions open 9 days', body: 'The board asked how liver results are shared with patients. PRORSA drafted a reply from consent §6.', cta: 'View site', go: go('sites') },
-      { tag: 'Stuck', tone: 'bad', title: 'Clínica Meseta Norte has not filed its packet (day 43)', body: 'Two automatic reminders sent. Suggest escalating to the site’s monitor.', cta: 'View site', go: go('sites') },
-      { tag: 'Patients', tone: 'warn', title: '2 patients had a visit without re-consenting', body: '117-006 and 113-009 were seen on the old form. Book re-consent and file a protocol deviation.', cta: 'Re-consent list', go: go('pts') },
-      { tag: 'Review', tone: 'info', title: 'Amendment 4: your Clinical Ops sign-off is due 19 Dec', body: 'Safety has 2 open comments on the Week 6 endoscopy. Regulatory is reviewing.', cta: 'Open workspace', go: go('ws') } ];
+      { tag: 'Stuck', tone: 'bad', title: 'Mont-Royal IBD Clinic: ethics board questions open 9 days', body: st.nudged['105'] ? 'Drafted reply sent to Medical for review just now.' : 'The board asked how liver results are shared with patients. PRORSA drafted a reply from consent §6.', cta: 'View site', go: openSite('105') },
+      { tag: 'Stuck', tone: 'bad', title: 'Clínica Meseta Norte has not filed its packet (day 43)', body: st.nudged['110'] ? 'Escalated to the site monitor just now.' : 'Two automatic reminders sent. Suggest escalating to the site’s monitor.', cta: 'View site', go: openSite('110') } ]
+      .concat(missedIds.length ? [{ tag: 'Patients', tone: 'warn', title: missedIds.length + (missedIds.length === 1 ? ' patient had a visit' : ' patients had a visit') + ' without re-consenting', body: missedIds.join(' and ') + (missedIds.length === 1 ? ' was' : ' were') + ' seen on the old form. Book re-consent and file a protocol deviation.', cta: 'Re-consent list', go: go('pts') }] : [])
+      .concat(st.approved ? [] : [{ tag: 'Review', tone: 'info', title: st.signed ? 'Amendment 4: waiting on Safety and Regulatory' : 'Amendment 4: your Clinical Ops sign-off is due 19 Dec', body: 'Safety has 2 open comments on the Week 6 endoscopy. Regulatory is reviewing.', cta: 'Open workspace', go: go('ws') }]);
 
     return {
       isOverview: st.screen === 'overview', isWs: st.screen === 'ws', isImpact: st.screen === 'impact', isDocs: st.screen === 'docs', isSites: st.screen === 'sites', isPts: st.screen === 'pts',
@@ -604,7 +606,7 @@ class Component extends DCLogic {
       navA4: nav([['ws', 'Review workspace'], ['impact', 'Impact map'], ['docs', 'Updated documents']]),
       navA3: nav([['sites', 'Site rollout board'], ['pts', 'Re-consent list']]),
       goWs: go('ws'), goImpact: go('impact'), goSites: go('sites'), goPts: go('pts'),
-      attention, signedCount, signTone: st.signed ? 'ok' : 'info', signed: st.signed, signedOnly: st.signed && !st.approved, approved: st.approved,
+      attention, attnCount: attention.length, signedCount, signTone: st.signed ? 'ok' : 'info', signed: st.signed, signedOnly: st.signed && !st.approved, approved: st.approved,
       approveAll: () => { this.setState({ approved: true }); this.flash('All 5 functions signed. v5.0 locked and 18 ethics board packets sent.'); },
       a4Chip: st.approved ? 'Approved today' : 'Internal review', a4Tone: st.approved ? 'ok' : 'info',
       a4DayLabel: st.approved ? 'approved on day 12 (industry: ~260)' : 'of a 42-day target to approval', notSigned: !st.signed,
