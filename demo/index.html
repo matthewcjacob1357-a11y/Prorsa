@@ -443,6 +443,7 @@ a{color:#1E4D8C}a:hover{color:#163A6A}
   <div style="font-size: 20px; font-weight: 800; line-height: 1.25">{{step.title}}</div>
   <div style="font-size: 14px; line-height: 1.6; color: #D5DEEA">{{step.body}}</div>
   <sc-if value="{{step.hasStat}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 2px; background: #24324A; border-radius: 10px; padding: 10px 14px"><span style="font-size: 24px; font-weight: 800; color: #7FD9CA; white-space: nowrap">{{step.stat}}</span><span style="font-size: 13px; line-height: 1.45; color: #C9D6E6">{{step.statLabel}}</span></div></sc-if>
+  <sc-if value="{{showCta}}" hint-placeholder-val="{{ false }}"><a href="{{ctaHref}}" style="display: block; text-align: center; background: #fff; color: #1E4D8C; font: 700 14px Archivo, sans-serif; border-radius: 8px; padding: 12px; text-decoration: none">Register interest in PRORSA</a></sc-if>
   <div style="display: flex; gap: 5px"><sc-for list="{{stepDots}}" as="d" hint-placeholder-count="10"><div style="height: 4px; flex: 1; border-radius: 4px; background: {{d.c}}"></div></sc-for></div>
   <div style="display: flex; justify-content: space-between; gap: 8px">
     <button type="button" onClick="{{tourBack}}" style="border: 1px solid #3A4A63; background: transparent; color: #fff; font: 600 13px Archivo, sans-serif; border-radius: 8px; padding: 10px 14px; cursor: pointer; min-height: 40px">Back</button>
@@ -796,7 +797,7 @@ class Component extends DCLogic {
       { text: 'Patient 114-016 re-consented on form v4.0', when: '2 days ago', who: 'Saltmarsh Digestive', dot: '#2BB5A0' },
       { text: 'Tomás Lindqvist signed off Amendment 4 for Biostatistics', when: '2 days ago', who: 'Biostatistics', dot: '#2BB5A0' } ]);
     return {
-      tourOn: !!cur, stepTotal: steps.length, tourPos: cur && cur.left ? 'left: 24px' : 'right: 24px',
+      tourOn: !!cur, stepTotal: steps.length, showCta: !!(cur && st.tour === steps.length - 1 && this.props.ctaHref), ctaHref: this.props.ctaHref || '', tourPos: cur && cur.left ? 'left: 24px' : 'right: 24px',
       step: cur ? { n: st.tour + 1, title: cur.title, body: cur.body, hasStat: !!cur.stat, stat: cur.stat || '', statLabel: cur.statLabel || '', next: st.tour === steps.length - 1 ? 'Finish' : 'Next' } : { n: 0, title: '', body: '', hasStat: false, stat: '', statLabel: '', next: '' },
       stepDots: steps.map((x, i) => ({ c: i <= st.tour ? '#2BB5A0' : '#3A4A63' })),
       startTour: () => goStep(0), tourNext: () => goStep(st.tour + 1), tourBack: () => goStep(Math.max(0, st.tour - 1)), endTour: () => this.setState({ tour: -1 }),
@@ -818,7 +819,7 @@ class Component extends DCLogic {
 (function () {
   var q = new URLSearchParams(location.search);
   var src = document.getElementById('tpl').textContent;
-  var inst = mountDC(src, Component, document.getElementById('app'), { start: q.get('screen') || undefined });
+  var inst = mountDC(src, Component, document.getElementById('app'), { start: q.get('screen') || undefined, ctaHref: '../#interest' });
   if (q.has('tour') && inst.__vals && inst.__vals.startTour) inst.__vals.startTour();
   document.addEventListener('keydown', function (e) {
     var v = inst.__vals || {}; if (e.target && e.target.tagName === 'INPUT' && e.key !== 'Escape') return;
