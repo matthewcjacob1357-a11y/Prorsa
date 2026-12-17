@@ -74,11 +74,23 @@ a{color:#1E4D8C}a:hover{color:#163A6A}
     <div style="flex: 0 1 380px; position: relative; min-width: 200px">
       <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="position: absolute; left: 12px; top: 12px"><circle cx="7" cy="7" r="5" fill="none" stroke="#5A6A7A" stroke-width="1.6"></circle><path d="M11 11l3.5 3.5" stroke="#5A6A7A" stroke-width="1.6" stroke-linecap="round"></path></svg>
       <label for="search" style="position: absolute; left: -9999px">Search</label>
-      <input id="search" placeholder="Search sites, patients, documents" style="width: 100%; box-sizing: border-box; font: 14px Archivo, sans-serif; padding: 10px 12px 10px 36px; border: 1px solid #DCE4EE; border-radius: 10px; background: #fff; min-height: 40px">
+      <input id="search" autocomplete="off" value="{{q}}" onChange="{{onQ}}" placeholder="Search sites, patients, documents" style="width: 100%; box-sizing: border-box; font: 14px Archivo, sans-serif; padding: 10px 12px 10px 36px; border: 1px solid #DCE4EE; border-radius: 10px; background: #fff; min-height: 40px">
+      <sc-if value="{{searchOpen}}" hint-placeholder-val="{{ false }}">
+      <div class="pop" style="position: absolute; top: 46px; left: 0; right: 0; min-width: 300px; background: #fff; border: 1px solid #DCE4EE; border-radius: 12px; box-shadow: 0 14px 40px rgba(26,35,50,.16); z-index: 30; padding: 6px; max-height: 380px; overflow-y: auto">
+        <sc-for list="{{results}}" as="r" hint-placeholder-count="4"><button type="button" onClick="{{r.go}}" style="display: flex; width: 100%; gap: 10px; align-items: center; text-align: left; border: 0; background: #fff; border-radius: 8px; padding: 9px 10px; cursor: pointer; font: inherit; color: inherit"><span class="chip {{r.tone}}" style="min-width: 62px; text-align: center">{{r.kind}}</span><span style="min-width: 0"><span style="display: block; font-size: 14px; font-weight: 600">{{r.title}}</span><span style="display: block; font-size: 12px; color: #5A6A7A">{{r.sub}}</span></span></button></sc-for>
+        <sc-if value="{{noResults}}" hint-placeholder-val="{{ false }}"><div style="padding: 12px; font-size: 13px; color: #5A6A7A">No matches. Try a site, a city, a patient number such as 104-007, or "consent".</div></sc-if>
+      </div>
+      </sc-if>
     </div>
     <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
       <span class="chip mute">Thu 17 Dec 2026</span>
-      <button type="button" aria-label="Notifications, 4 new" onClick="{{goOverview}}" style="position: relative; width: 40px; height: 40px; border-radius: 10px; border: 1px solid #DCE4EE; background: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4.5 13V8a4.5 4.5 0 0 1 9 0v5l1.5 1.5h-12z M7.5 16h3" fill="none" stroke="#1A2332" stroke-width="1.5" stroke-linejoin="round"></path></svg><span style="position: absolute; top: -5px; right: -5px; background: #C2410C; color: #fff; font: 700 11px/18px Archivo, sans-serif; min-width: 18px; height: 18px; border-radius: 9px; text-align: center">4</span></button>
+      <div style="position: relative"><button type="button" aria-label="Notifications, 4 new" onClick="{{toggleBell}}" style="position: relative; width: 40px; height: 40px; border-radius: 10px; border: 1px solid #DCE4EE; background: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4.5 13V8a4.5 4.5 0 0 1 9 0v5l1.5 1.5h-12z M7.5 16h3" fill="none" stroke="#1A2332" stroke-width="1.5" stroke-linejoin="round"></path></svg><span style="position: absolute; top: -5px; right: -5px; background: #C2410C; color: #fff; font: 700 11px/18px Archivo, sans-serif; min-width: 18px; height: 18px; border-radius: 9px; text-align: center">4</span></button>
+      <sc-if value="{{bellOpen}}" hint-placeholder-val="{{ false }}">
+      <div class="pop" style="position: absolute; top: 48px; right: 0; width: 360px; max-width: calc(100vw - 32px); background: #fff; border: 1px solid #DCE4EE; border-radius: 12px; box-shadow: 0 14px 40px rgba(26,35,50,.16); z-index: 30; padding: 8px">
+        <div style="font-size: 12px; font-weight: 600; color: #5A6A7A; padding: 6px 8px">NOTIFICATIONS</div>
+        <sc-for list="{{attention}}" as="a" hint-placeholder-count="4"><button type="button" onClick="{{a.go}}" style="display: flex; width: 100%; gap: 10px; align-items: flex-start; text-align: left; border: 0; border-top: 1px solid #EDF1F6; background: #fff; padding: 10px 8px; cursor: pointer; font: inherit; color: inherit"><span class="chip {{a.tone}}" style="min-width: 62px; text-align: center">{{a.tag}}</span><span style="font-size: 13px; line-height: 1.4; font-weight: 600">{{a.title}}</span></button></sc-for>
+      </div>
+      </sc-if></div>
       <button type="button" class="btn" onClick="{{startTour}}" style="background: #2BB5A0; border-color: #2BB5A0; color: #0B2E29; display: flex; align-items: center; gap: 8px"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 2l9 5-9 5z" fill="#0B2E29"></path></svg>Start guided demo</button>
     </div>
   </div>
@@ -544,7 +556,7 @@ a{color:#1E4D8C}a:hover{color:#163A6A}
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { screen: props.start || 'overview', sec: 0, chg: 0, doc: 0, siteF: 'all', ptF: 'open', signed: false, nudged: {}, tour: -1, toast: '', draft: '', extra: {}, site: null };
+    this.state = { screen: props.start || 'overview', sec: 0, chg: 0, doc: 0, siteF: 'all', ptF: 'open', signed: false, nudged: {}, tour: -1, toast: '', draft: '', extra: {}, site: null, q: '', bell: false };
   }
   flash(msg) {
     this.setState({ toast: msg });
@@ -557,7 +569,7 @@ class Component extends DCLogic {
   }
   renderVals() {
     const st = this.state;
-    const go = (s) => () => this.setState({ screen: s });
+    const go = (s) => () => this.setState({ screen: s, bell: false, q: '' });
     const nav = (items) => items.map(([id, label]) => ({ label, on: st.screen === id ? 'on' : '', go: go(id) }));
     const S = (t) => ({ t, k: 'same' }), D = (t) => ({ t, k: 'del' }), I = (t) => ({ t, k: 'ins' });
 
@@ -706,6 +718,18 @@ class Component extends DCLogic {
       ...this.extras(st, allSites, sections, docs, go)
     };
   }
+  search(st, allSites, sections, docs) {
+    const q = (st.q || '').trim().toLowerCase();
+    if (q.length < 2) return { searchOpen: false, results: [], noResults: false };
+    const has = (...xs) => xs.some((x) => String(x).toLowerCase().indexOf(q) >= 0);
+    const out = [];
+    allSites.forEach((x) => { if (has(x.name, x.id, x.city)) out.push({ kind: 'Site', tone: 'info', title: x.name, sub: 'Site ' + x.id + ' · ' + x.city + ' · ' + x.status, go: () => this.setState({ screen: 'sites', siteF: 'all', site: x.id, q: '' }) }); });
+    const ptIds = ['115-014', '102-021', '117-006', '113-009', '106-011', '115-019', '104-003', '104-007', '105-002', '112-004', '101-012', '108-005', '111-002', '114-016'];
+    ptIds.forEach((id) => { if (has(id)) out.push({ kind: 'Patient', tone: 'warn', title: 'Patient ' + id, sub: 'Re-consent list · site ' + id.slice(0, 3), go: () => this.setState({ screen: 'pts', ptF: 'all', q: '' }) }); });
+    docs.forEach((d, i) => { if (has(d.name, d.meta)) out.push({ kind: 'Document', tone: 'ok', title: d.name, sub: d.ver, go: () => this.setState({ screen: 'docs', doc: i, q: '' }) }); });
+    sections.forEach((x, i) => { if (has(x.name, x.num)) out.push({ kind: 'Protocol', tone: 'mute', title: '§ ' + x.num + ' ' + x.name, sub: 'Amendment 4 review workspace', go: () => this.setState({ screen: 'ws', sec: i, q: '' }) }); });
+    return { searchOpen: true, results: out.slice(0, 8), noResults: out.length === 0 };
+  }
   extras(st, allSites, sections, docs, go) {
     const steps = [
       { screen: 'overview', hl: 'a4', title: 'One place for every protocol change', body: 'Morgan runs a Phase 2b trial with two protocol changes in flight. Today this work lives in email, Word files and spreadsheets. In PRORSA it is one screen.', stat: '~475 days', statLabel: 'average from a change being proposed to every site using it (about 260 to approve, 215 to roll out)' },
@@ -721,7 +745,7 @@ class Component extends DCLogic {
       { screen: 'overview', hl: 'a3', title: 'The result: months, not years', body: 'Amendment 3 reached its first 11 sites in a median of 31 days. That is the gap PRORSA closes for clinical operations teams.', stat: '31 vs ~215', statLabel: 'days to get sites onto the new version, PRORSA vs industry average' } ];
     const goStep = (i) => {
       if (i < 0 || i >= steps.length) { this.setState({ tour: -1 }); return; }
-      const x = steps[i]; const patch = { tour: i, site: null, screen: x.screen };
+      const x = steps[i]; const patch = { tour: i, site: null, screen: x.screen, bell: false, q: '' };
       ['sec', 'chg', 'doc', 'siteF', 'ptF'].forEach((k) => { if (x[k] !== undefined) patch[k] = x[k]; });
       this.setState(patch);
     };
@@ -769,6 +793,9 @@ class Component extends DCLogic {
       goOverview: go('overview'),
       siteOpen: !!site, site: site || { id: '', name: '', city: '', pi: '', crc: '', steps: [], log: [], ver: '', rc: '', verTone: 'mute', canNudge: false, cta: '' }, closeSite: () => this.setState({ site: null }),
       toastOn: !!st.toast, toast: st.toast,
+      q: st.q, onQ: (e) => this.setState({ q: e.target.value, bell: false }),
+      toggleBell: () => this.setState({ bell: !this.state.bell }), bellOpen: st.bell,
+      ...this.search(st, allSites, sections, docs),
       draftText: st.draft, onDraft: (e) => this.setState({ draft: e.target.value }),
       postComment: () => { const t = (this.state.draft || '').trim(); if (!t) return; const ex = { ...this.state.extra }; ex[st.sec] = (ex[st.sec] || []).concat([{ ini: 'ME', who: 'Morgan Ellis', role: 'Clinical Ops', when: 'just now', text: t }]); this.setState({ extra: ex, draft: '' }); this.flash('Comment posted. Reviewers on this section were notified.'); },
       dl: () => this.flash('Exported ' + docs[st.doc].name + ' as Word with tracked changes'),
