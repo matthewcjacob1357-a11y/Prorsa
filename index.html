@@ -299,7 +299,7 @@ footer b{color:var(--ink);font-size:20px;font-weight:900}
    <h1>Every trial site on the new protocol. Months sooner.</h1>
    <p class="lede">PRORSA is software for pharma and biotech sponsors that runs a protocol amendment end to end: from the first draft, through internal sign-off, to the day the last site enrols under the new version.</p>
    <p class="sub">Today a single amendment takes about 260 days from first identifying the need to the last site approval. For about 215 of those days, sites run different protocol versions while ethics boards, contracts, budgets and training catch up.<a class="src" href="#s1">[1]</a></p>
-   <div class="btns"><a class="btn p" href="#interest">Register interest</a><a class="btn" href="#product">See the product</a></div>
+   <div class="btns"><a class="btn p" href="#interest">Register interest</a><a class="btn" href="demo/">Try the demo</a></div>
   </div>
 
   <div class="console" aria-label="Illustration: trial sites switching protocol version over time">
@@ -417,11 +417,11 @@ footer b{color:var(--ink);font-size:20px;font-weight:900}
      <li><b>Automatic nudges</b>Reminders and paperwork sent to slow sites before they stall the study.</li>
     </ol></div>
   </div>
-  <a class="demo" id="demo" href="https://claude.ai/artifact/ASgHZQ4gHdcQm66DqSWtZU" target="_blank" rel="noopener">
+  <a class="demo" id="demo" href="demo/?tour=1">
    <div class="dt">
     <h3 style="font-size:clamp(22px,2.4vw,30px)">Try the clickable demo</h3>
     <p>Click through six screens of PRORSA and see how one amendment moves from draft to every site. The sponsor and study in the demo are fictional.</p>
-    <span class="go">Open the demo</span>
+    <span class="go">Take the guided tour</span>
    </div>
    <div class="mock" aria-hidden="true">
     <div class="tb"><i></i><i></i><i></i><span>PRORSA · Site board</span></div>
@@ -587,12 +587,6 @@ if(!rm&&'IntersectionObserver' in window){
 }
 </script>
 
-<script>
-{
-const d=document.getElementById('demo');
-if(d&&location.protocol.startsWith('http'))fetch('demo/',{method:'HEAD'}).then(r=>{if(r.ok){d.href='demo/';d.removeAttribute('target');d.removeAttribute('rel')}}).catch(()=>{});
-}
-</script>
 <script>
 {
 const links=[...document.querySelectorAll('nav[aria-label=Sections] a[href^="#"]')];
